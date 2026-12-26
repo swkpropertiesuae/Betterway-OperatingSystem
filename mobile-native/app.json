@@ -11,7 +11,7 @@
     "primaryColor": "#0E6954",
     "android": {
       "package": "com.betterwaymortgages.os",
-      "versionCode": 59,
+      "versionCode": 58,
       "allowBackup": false,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
