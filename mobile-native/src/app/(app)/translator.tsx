@@ -25,14 +25,16 @@ export default function Translator() {
   const [lang, setLang] = useState<string>('ar');
   const [text, setText] = useState('');
   const [out, setOut] = useState('');
+  const [outRtl, setOutRtl] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const run = async () => {
     if (!text.trim()) return;
     setBusy(true);
     try {
-      const r = await api<{ translated: string }>('/utilities/word-studio', { body: { kind: 'translate', targetLang: lang, text } });
-      setOut(r.translated);
+      const r = await api<{ translatedText?: string; rtl?: boolean }>('/api/utilities/translate', { body: { text, targetLang: lang } });
+      setOut((r.translatedText ?? '').trim());
+      setOutRtl(r.rtl ?? (lang === 'ar' || lang === 'ur'));
       success();
     } catch (e) {
       Alert.alert('Translation failed', (e as Error).message);
@@ -52,18 +54,18 @@ export default function Translator() {
       <Button title="Translate" icon="globe" loading={busy} disabled={!text.trim()} onPress={run} />
       {out ? (
         <Card style={{ gap: space.md }}>
-          <Txt selectable style={lang === 'ar' || lang === 'ur' ? { writingDirection: 'rtl', textAlign: 'right' } : undefined}>
+          <Txt selectable style={outRtl ? { writingDirection: 'rtl', textAlign: 'right' } : undefined}>
             {out}
           </Txt>
           <Row style={{ gap: space.sm }}>
             <Button small kind="secondary" title="Copy" style={{ flex: 1 }} onPress={() => void Clipboard.setStringAsync(out).then(success)} />
             <Button small kind="secondary" title="Share" style={{ flex: 1 }} onPress={() => void Share.share({ message: out })} />
-            <Button small kind="secondary" title="PDF" style={{ flex: 1 }} onPress={() => void shareTextAsPdf('Translation', out, lang === 'ar' || lang === 'ur')} />
+            <Button small kind="secondary" title="PDF" style={{ flex: 1 }} onPress={() => void shareTextAsPdf('Translation', out, outRtl)} />
           </Row>
         </Card>
       ) : null}
       <Txt variant="caption" tone="faint">
-        This locks key mortgage terms (pre-approval, down payment, title deed, valuation, zero broker fee) to Betterway&apos;s approved translations. It does not translate whole sentences.
+        Translates full messages and locks key mortgage terms (pre-approval, down payment, title deed, valuation, zero broker fee) to Betterway&apos;s approved translations.
       </Txt>
     </KeyboardScroll>
   );

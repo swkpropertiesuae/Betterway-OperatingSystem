@@ -262,6 +262,16 @@ try {
       assert.equal(dr.provider, 'groq', 'Task-specific routing must dispatch document_drafting to Groq')
       assert.equal(dr.usedFallback, false)
 
+      // 4b-ii. Real translator route (was a stub echo) is wired to the AI router and validates input:
+      // empty text is rejected with 400 before any provider call.
+      const trEmpty = await app.inject({
+        method: 'POST',
+        url: '/api/utilities/translate',
+        headers: ownerHeaders,
+        payload: { text: '   ', targetLang: 'ar' },
+      })
+      assert.equal(trEmpty.statusCode, 400, `translate must reject empty text with 400, got ${trEmpty.statusCode}: ${trEmpty.body}`)
+
       // 4c. POST /api/integrations/ai-omni/test
       const testGroq = await app.inject({
         method: 'POST',
