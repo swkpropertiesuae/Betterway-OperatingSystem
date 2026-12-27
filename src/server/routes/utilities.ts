@@ -7,12 +7,12 @@ import { calculateProposal } from '../../shared/mortgage/proposal-sheet'
 import { getDefaultLiveRatesSnapshot } from '../../shared/mortgage/live-rates'
 import { latestDbEiborSnapshot } from '../domain/live-rates-db'
 import { buildProposalInputFromRequest, proposalRequestSchema } from './mortgage-desk'
-import { scrubPiiForLlm } from '../lib/pii-shield'
+import { callAiOmniRouter } from '../integrations/ai-omni-router'
 import { renderHtmlPdf } from '../lib/pdf-chromium'
 import { can } from '../engine'
 import { isOwnerBwUser, resolveBwRole } from '../../shared/bw-staff-access'
 import { cleanDocumentHtml } from './studio'
-import { bad, forbidden, notFound, nowIso } from '../util'
+import { bad, forbidden, HttpError, notFound, nowIso } from '../util'
 import { body, idOf } from './helpers'
 
 // Same request shape as POST /api/mortgage-desk/proposal, so the workbook carries every edited fee,
@@ -23,6 +23,20 @@ const proposalExcelSchema = proposalRequestSchema.extend({
   mortgageType: z.string().trim().default('Resale Purchase'),
   hideBankNames: z.boolean().optional(),
 })
+
+// Target languages offered by the mobile translator (mortgage glossary locked in the system prompt).
+const BW_TRANSLATE_LANGS: Record<string, string> = {
+  en: 'English',
+  ar: 'Arabic',
+  hi: 'Hindi',
+  ur: 'Urdu',
+  ru: 'Russian',
+  fr: 'French',
+  zh: 'Chinese (Simplified)',
+  tl: 'Tagalog (Filipino)',
+  ml: 'Malayalam',
+}
+const BW_RTL_LANGS = new Set<string>(['ar', 'ur', 'fa'])
 
 export const utilitiesRoutes: FastifyPluginAsync = async app => {
   app.get('/api/utilities/master-backup-excel', async (req, reply) => {
@@ -198,16 +212,34 @@ export const utilitiesRoutes: FastifyPluginAsync = async app => {
   })
 
   app.post('/api/utilities/translate', async req => {
-    const b = body<{ text?: string; targetLang?: 'ar' | 'en' }>(req)
+    const b = body<{ text?: string; targetLang?: string; target_lang?: string }>(req)
     const raw = String(b.text ?? '').trim()
     if (!raw) throw bad('Text is required')
-    const shielded = scrubPiiForLlm(raw)
+    const target = String(b.targetLang ?? b.target_lang ?? 'ar').trim().toLowerCase()
+    const targetLabel = BW_TRANSLATE_LANGS[target] ?? target
+    // Real translation via the shared AI router (it PII-shields the text before any provider call).
+    const result = await callAiOmniRouter({
+      task: 'translation',
+      temperature: 0.1,
+      maxTokens: 4000,
+      systemPrompt:
+        `You are a specialist UAE mortgage and real-estate translator for Betterway Mortgages (Dubai, UAE). ` +
+        `Translate the user's text into ${targetLabel}. ` +
+        `Keep key mortgage and property terms accurate and consistent (pre-approval, down payment, title deed, valuation, Form F, NOC, EIBOR, DLD, mortgage registration, zero broker fee). ` +
+        `Preserve all numbers, AED amounts, dates, and any [PLACEHOLDER_1]-style tokens exactly as written. ` +
+        `Return ONLY the translated text, with no preamble or commentary.`,
+      prompt: raw,
+    })
+    // The local CBUAE fallback is a policy answer, not a translation — surface a clear error instead.
+    if (result.usedFallback || result.provider === 'betterway-local-policy') {
+      throw new HttpError(503, 'AI translation is not configured. Ask an Owner or Admin to add an AI provider key in Settings.')
+    }
     return {
       ok: true,
-      targetLang: b.targetLang || 'ar',
-      sanitizedSource: shielded.sanitized,
-      piiRedactions: shielded.redactions,
-      translatedText: shielded.sanitized,
+      targetLang: target,
+      translatedText: result.reply.trim(),
+      rtl: BW_RTL_LANGS.has(target),
+      piiRedactions: result.piiRedactions,
     }
   })
 

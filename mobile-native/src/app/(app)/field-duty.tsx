@@ -1,10 +1,11 @@
 import * as Location from 'expo-location';
-import { useEffect, useState } from 'react';
-import { Alert, AppState, FlatList, Linking, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, FlatList, Linking, View } from 'react-native';
 
 import { Badge, Button, Card, Chip, EmptyState, ErrorBanner, Field, Row, success, Txt, warn } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { startFieldTracking, stopFieldTracking } from '@/lib/field-tracking';
 import { distanceMeters } from '@/lib/geofence';
 import { timeAgo } from '@/lib/format';
 import { space, useTheme } from '@/lib/theme';
@@ -12,7 +13,7 @@ import { useApi } from '@/lib/use-api';
 
 // Same purposes as the web Field GPS page (src/app/os/field-gps/page.tsx).
 const PURPOSES = ['DLD Trustee Transfer', 'Bank Valuation Inspection', 'Bank RM / FOL Signing', 'Developer NOC / SOA Office', 'VIP Client Home Visit'];
-const WAYPOINT_EVERY_MS = 2 * 60 * 1000;
+// 2-minute GPS cadence is set in the background location task (field-tracking.ts).
 
 interface Visit {
   id: string;
@@ -50,19 +51,18 @@ export default function FieldDuty() {
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
 
-  // While a visit is open and this screen is visible, drop a GPS waypoint every 2 minutes.
-  // Keyed on activeVisitId (not the polled `mine` object reference) so 30s polls never reset the 2m timer.
+  // Keep live location on for the whole visit (background too, behind a foreground-service notice),
+  // and turn it off once no visit is active. Wait for the first load so we don't stop a tracker the
+  // check-in just started; act only on real transitions, and never stop on unmount (survives leaving).
   const activeVisitId = mine?.id ?? null;
+  const trackedVisit = useRef<string | null>(null);
   useEffect(() => {
-    if (!activeVisitId) return;
-    const timer = setInterval(() => {
-      if (AppState.currentState !== 'active') return;
-      here(true)
-        .then((g) => api('/field-gps', { body: { action: 'waypoint', visitId: activeVisitId, lat: g.lat, lng: g.lng, note: 'Auto waypoint' } }))
-        .catch(() => {});
-    }, WAYPOINT_EVERY_MS);
-    return () => clearInterval(timer);
-  }, [activeVisitId]);
+    if (!data && !error) return; // still loading: server state unknown
+    if (activeVisitId === trackedVisit.current) return;
+    trackedVisit.current = activeVisitId;
+    if (activeVisitId) void startFieldTracking(activeVisitId);
+    else void stopFieldTracking();
+  }, [data, error, activeVisitId]);
 
   const run = async (label: string, fn: () => Promise<unknown>) => {
     setBusy(label);

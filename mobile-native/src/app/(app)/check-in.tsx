@@ -15,6 +15,7 @@ import {
 import { Badge, Button, Card, ErrorBanner, Field, Row, success, Txt, warn } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { startFieldTracking } from '@/lib/field-tracking';
 import { useOfficeDistance } from '@/lib/geofence';
 import { Brand, radius, space, useTheme } from '@/lib/theme';
 import { useApi } from '@/lib/use-api';
@@ -75,6 +76,20 @@ export default function CheckIn() {
     office.refreshNetwork();
   };
 
+  // After a field (remote) sign-in, open a field visit and turn live location on for the day.
+  const beginFieldLiveLocation = async (coords: { latitude?: number; longitude?: number }) => {
+    if (coords.latitude == null || coords.longitude == null) return;
+    try {
+      const r = await api<{ id?: string; visit?: { id?: string } }>('/field-gps', {
+        body: { purpose: 'Field sign-in', destinationLabel: 'Field duty', lat: coords.latitude, lng: coords.longitude },
+      });
+      const visitId = r.id ?? r.visit?.id;
+      if (visitId) await startFieldTracking(visitId);
+    } catch {
+      /* still checked in; they can also start a visit from Field Duty */
+    }
+  };
+
   const submitPunch = async (
     action: 'wifi_checkin' | 'gps_checkin' | 'remote_checkin' | 'checkout',
     extra: { qrToken?: string } = {},
@@ -112,6 +127,8 @@ export default function CheckIn() {
         time: res.dubaiTimeStr || 'Now GST',
         late: Number(res.lateMinutes || 0),
       });
+      // A remote sign-in means the staff is working away from the office: turn live location on for the day.
+      if (action === 'remote_checkin') void beginFieldLiveLocation(coords);
     } catch (err) {
       warn();
       scanLock.current = false;
