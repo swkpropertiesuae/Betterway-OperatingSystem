@@ -1574,7 +1574,7 @@ export function OnboardingKitsPage() {
                   <div className="space-y-2 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusPill label={osApp?.packageId || 'com.betterwaymortgages.os'} tone="navy" />
-                      <StatusPill label={`v${osApp?.version || '4.6.0'} · Build ${osApp?.build || 58}`} tone="gold" />
+                      <StatusPill label={`v${osApp?.version || '4.6.0'} · Build ${osApp?.build || 59}`} tone="gold" />
                       <StatusPill label="Android APK + iOS Safari PWA" tone="emerald" />
                     </div>
                     <h2 className="text-xl font-bold">
