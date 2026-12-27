@@ -249,7 +249,7 @@ assert.match(ciYml, /image:\s*(?:public\.ecr\.aws\/docker\/library\/)?postgres:1
 const mobileAndroidYml = readRel('.github/workflows/mobile-android.yml')
 assert.match(mobileAndroidYml, /mobile-native/, 'mobile-android.yml must build mobile-native/')
 assert.match(mobileAndroidYml, /APP_VERSION:\s*['"]4\.6\.0['"]/, 'mobile-android.yml must match v4.6.0')
-assert.match(mobileAndroidYml, /APP_BUILD:\s*['"]58['"]/, 'mobile-android.yml must match build 58')
+assert.match(mobileAndroidYml, /APP_BUILD:\s*['"]59['"]/, 'mobile-android.yml must match build 59')
 assert.match(mobileAndroidYml, /mobile-latest/, 'mobile-android.yml must publish mobile-latest GitHub Release')
 assert.match(mobileAndroidYml, /\/api\/v1\/public\/mobile-release/, 'mobile-android.yml must notify /api/v1/public/mobile-release')
 assert.match(mobileAndroidYml, /IS_MAIN=/, 'mobile-android.yml must gate BW_REQUIRE_RELEASE_SIGNING to main branch')
@@ -318,12 +318,12 @@ assert.doesNotMatch(appDownloadSrc, /ae\.betterwaymortgages\./, 'app-download.ts
         assert.equal(infoRes.statusCode, 200)
         assert.equal(infoRes.json().packageId, 'com.betterwaymortgages.os')
         assert.equal(infoRes.json().version, '4.6.0')
-        assert.equal(infoRes.json().build, 58)
+        assert.equal(infoRes.json().build, 59)
 
         const mobRes = await app.inject({ method: 'GET', url: '/api/v1/public/mobile-release' })
         assert.equal(mobRes.statusCode, 200)
         assert.equal(mobRes.json().packageId, 'com.betterwaymortgages.os')
-        assert.equal(mobRes.json().build, 58)
+        assert.equal(mobRes.json().build, 59)
 
         const insideRes = await app.inject({ method: 'GET', url: '/api/v1/public/inside-release' })
         assert.equal(insideRes.statusCode, 200)

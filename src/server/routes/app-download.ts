@@ -66,7 +66,7 @@ const CHANNEL_DEFAULTS: Record<
     appName: 'Betterway Mortgages OS',
     packageId: 'com.betterwaymortgages.os',
     defaultVersion: '4.6.0',
-    defaultBuild: 58,
+    defaultBuild: 59,
     settingKey: 'release:mobile_latest',
     tag: 'mobile-latest',
     iconUrl: '/brand/betterway-os-ios-icon-3d.png',

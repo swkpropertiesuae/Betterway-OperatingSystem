@@ -387,5 +387,5 @@ assert.ok(fs.existsSync(path.join(MOBILE_DIR, 'src/app/(app)/social-media.tsx'))
 assert.ok(fs.existsSync(path.join(MOBILE_DIR, 'src/app/(app)/apps.tsx')), 'mobile-native apps.tsx must exist')
 
 console.log(
-  `PASS: mobile-native-parity verified (${mobileTextFiles.length} files scanned, ${tsFiles.length} TS/TSX files syntax+import checked, ${SHARED_FILES.length} shared math modules byte-identical, com.betterwaymortgages.os v4.6.0 build 58, zero SWK/vercel leakage).`,
+  `PASS: mobile-native-parity verified (${mobileTextFiles.length} files scanned, ${tsFiles.length} TS/TSX files syntax+import checked, ${SHARED_FILES.length} shared math modules byte-identical, com.betterwaymortgages.os v4.6.0 build 59, zero SWK/vercel leakage).`,
 )
