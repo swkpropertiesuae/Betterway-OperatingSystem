@@ -1,6 +1,5 @@
 export interface FooterCompany {
   company_name?: string
-  company_address?: string
   company_phone?: string
   company_email?: string
   company_info_email?: string
@@ -13,17 +12,15 @@ export const BW_COMPANY_NAME = 'Betterway Mortgage Broker L.L.C'
 export const BW_TRADING_NAME = 'Betterway Mortgages'
 export const BW_DET_LICENCE = '1193921'
 export const BW_DUL_NUMBER = 'CC5804'
-export const BW_COMPANY_ADDRESS_LINE1 = 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building'
-export const BW_COMPANY_ADDRESS_LINE2 = 'Umm Hurair 2, Dubai, UAE'
-export const BW_COMPANY_ADDRESS_LINE2_FULL = 'Umm Hurair 2, Dubai, United Arab Emirates'
-export const BW_COMPANY_ADDRESS = `${BW_COMPANY_ADDRESS_LINE1}, ${BW_COMPANY_ADDRESS_LINE2}`
+/** The one address everywhere: city only, never a building, street or office number. No setting or saved value overrides it. */
+export const BW_COMPANY_ADDRESS = 'Dubai'
 export const BW_COMPANY_PHONE = '+971 55 155 4680'
 export const BW_COMPANY_EMAIL = 'info@betterwaymortgages.ae'
 export const BW_COMPANY_PRIMARY_WEBSITE = 'betterwaymortgages.ae'
 export const BW_COMPANY_HOURS = 'Mon–Fri 9:30 AM – 6:30 PM · Sat 10:00 AM – 4:00 PM GST · Sun closed'
 export const BW_FEE_POLICY = 'AED 0 Client Broker Fee'
 
-/** Locked Sovereign DIFC Corporate Letterhead & Brand Identity Palette. */
+/** Locked Sovereign Corporate Letterhead & Brand Identity Palette. */
 export const BW_BRAND_COLORS = {
   midnight: '#070E1A',
   navy: '#0C1524',
@@ -70,32 +67,13 @@ export function normalizeBwWebsitesText(raw?: string | null): string {
   return BW_OFFICIAL_WEBSITES_TEXT
 }
 
-/** Splits a comma-separated address into 2 clean letterhead lines. */
-export function splitAddressLines(address: string): [string, string] {
-  const clean = (address || '').trim()
-  if (!clean) return [BW_COMPANY_ADDRESS_LINE1, BW_COMPANY_ADDRESS_LINE2]
-  if (clean === BW_COMPANY_ADDRESS) return [BW_COMPANY_ADDRESS_LINE1, BW_COMPANY_ADDRESS_LINE2]
-  const parts = clean.split(',').map(p => p.trim()).filter(Boolean)
-  if (parts.length >= 4) {
-    return [parts.slice(0, 3).join(', '), parts.slice(3).join(', ')]
-  }
-  if (parts.length >= 2) {
-    return [parts.slice(0, -1).join(', '), parts[parts.length - 1]!]
-  }
-  return [clean, '']
-}
-
 export function corporateFooterDetails(s: FooterCompany = {}) {
-  const address = (s.company_address || '').trim() || BW_COMPANY_ADDRESS
-  const [addressLine1, addressLine2] = splitAddressLines(address)
   const rawWebsite = (s.company_website || '').replace(/^https?:\/\//, '').replace(/\/$/, '').trim()
   const primaryWebsite = rawWebsite && !rawWebsite.includes('·') ? rawWebsite : BW_COMPANY_PRIMARY_WEBSITE
   return {
     name: normalizeBwCompanyName(s.company_name),
     tradingName: BW_TRADING_NAME,
-    address,
-    addressLine1,
-    addressLine2,
+    address: BW_COMPANY_ADDRESS,
     phone: (s.company_phone || '').trim() || BW_COMPANY_PHONE,
     email: (s.company_info_email || s.company_email || '').trim() || BW_COMPANY_EMAIL,
     website: normalizeBwWebsitesText(s.company_website),
@@ -121,8 +99,6 @@ export interface CorporatePdfFooterOptions {
   showBottomBar?: boolean
   overrides?: {
     companyName?: string
-    addressLine1?: string
-    addressLine2?: string
     phone?: string
     email?: string
     website?: string
@@ -133,11 +109,11 @@ export interface CorporatePdfFooterOptions {
 }
 
 /**
- * Chromium PDF repeated footer template styled in Betterway's Sovereign DIFC palette:
+ * Chromium PDF repeated footer template styled in Betterway's Sovereign palette:
  *  - Horizontal #DEDAD0 divider with centered hollow #D7B158 diamond over #0E6954 dot
  *  - 3-column structured footer: HEADQUARTERS | DIRECT CONTACT | REGULATORY
  *  - Optional note + Page X of Y
- *  - Full-bleed Sovereign DIFC architectural bottom bar (#0E6954 / #D7B158 gold trim / #070E1A Midnight Navy)
+ *  - Full-bleed Sovereign architectural bottom bar (#0E6954 / #D7B158 gold trim / #070E1A Midnight Navy)
  */
 export function corporatePdfFooter(s: FooterCompany, opts: CorporatePdfFooterOptions = {}) {
   if (opts.showFooter === false && opts.showBottomBar === false && opts.pageNumbers === false) {
@@ -146,8 +122,6 @@ export function corporatePdfFooter(s: FooterCompany, opts: CorporatePdfFooterOpt
   const base = corporateFooterDetails(s)
   const ov = opts.overrides ?? {}
   const name = (ov.companyName ?? '').trim() || base.name
-  const addr1 = (ov.addressLine1 ?? '').trim() || base.addressLine1
-  const addr2 = ov.addressLine2 !== undefined ? ov.addressLine2.trim() : base.addressLine2
   const phone = (ov.phone ?? '').trim() || base.phone
   const email = (ov.email ?? '').trim() || base.email
   const website = (ov.website ?? '').trim() || base.primaryWebsite
@@ -171,8 +145,8 @@ export function corporatePdfFooter(s: FooterCompany, opts: CorporatePdfFooterOpt
     ? `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         ${showHq ? `<div style="flex:1.5;text-align:left">
           <div style="font-size:6.2px;font-weight:700;letter-spacing:0.9px;color:#070E1A;text-transform:uppercase;margin-bottom:1.5px">HEADQUARTERS</div>
-          <div style="font-size:6.5px;color:#516075;white-space:nowrap">${esc(addr1)}${addr2 ? `, ${esc(addr2)}` : ''}</div>
-          <div style="font-size:6.3px;color:#516075">${esc(BW_FEE_POLICY)} · United Arab Emirates</div>
+          <div style="font-size:6.5px;color:#516075;white-space:nowrap">${esc(base.address)}</div>
+          <div style="font-size:6.3px;color:#516075">${esc(BW_FEE_POLICY)}</div>
         </div>` : '<div style="flex:1.5"></div>'}
         ${showContact ? `<div style="flex:1.15;text-align:center">
           <div style="font-size:6.2px;font-weight:700;letter-spacing:0.9px;color:#070E1A;text-transform:uppercase;margin-bottom:1.5px">DIRECT CONTACT</div>
@@ -182,7 +156,7 @@ export function corporatePdfFooter(s: FooterCompany, opts: CorporatePdfFooterOpt
         ${showReg ? `<div style="flex:1.15;text-align:right">
           <div style="font-size:6.2px;font-weight:700;letter-spacing:0.9px;color:#070E1A;text-transform:uppercase;margin-bottom:1.5px">REGULATORY</div>
           <div style="font-size:6.5px;color:#516075;white-space:nowrap">${esc(name)} · DET Licence: ${esc(detLicence)}</div>
-          <div style="font-size:6.5px;color:#516075">DUL: ${esc(dulNumber)}  |  Dubai, UAE</div>
+          <div style="font-size:6.5px;color:#516075">DUL: ${esc(dulNumber)}</div>
         </div>` : '<div style="flex:1.15"></div>'}
       </div>`
     : ''

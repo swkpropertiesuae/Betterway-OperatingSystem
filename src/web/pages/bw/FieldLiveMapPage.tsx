@@ -116,7 +116,7 @@ export function FieldLiveMapPage() {
                       Staff #{s.user_id ?? s.id} — {s.assigned_location || 'Dubai'}
                     </div>
                     <div className="text-[11px] font-mono opacity-75">
-                      {s.last_lat && s.last_lng ? `${Number(s.last_lat).toFixed(4)}, ${Number(s.last_lng).toFixed(4)}` : 'Oud Metha HQ Corridor'} • {fmtDateTime(s.created_at)}
+                      {s.last_lat && s.last_lng ? `${Number(s.last_lat).toFixed(4)}, ${Number(s.last_lng).toFixed(4)}` : 'Dubai HQ'} • {fmtDateTime(s.created_at)}
                     </div>
                   </div>
                 </div>

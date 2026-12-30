@@ -24,7 +24,7 @@ export type V1SidebarFolderId = (typeof V1_SIDEBAR_FOLDER_ORDER)[number];
 
 export const V1_INVARIANTS = Object.freeze({
   engine: 'Vite 7 + React 19 + Fastify 5',
-  palette: 'Sovereign DIFC',
+  palette: 'Sovereign',
   paletteTokens: Object.freeze({
     alabasterBg: '#F1EFE9',
     pureWhiteCard: '#FFFFFF',
@@ -81,7 +81,7 @@ export function assertV1BaseModelIntegrity(): V1BaseModelMetadata {
 
   if (
     V1_INVARIANTS.engine !== 'Vite 7 + React 19 + Fastify 5' ||
-    V1_INVARIANTS.palette !== 'Sovereign DIFC' ||
+    V1_INVARIANTS.palette !== 'Sovereign' ||
     V1_INVARIANTS.permanentRefPrefix !== 'BW-REF'
   ) {
     throw new Error('v1.0.0-base-model core invariant integrity violation');

@@ -11,8 +11,8 @@ import { bad, forbidden, fromCents, nowIso, todayStr } from '../util'
 import { extractProxyClientIp } from '../app'
 import { body, idOf, logAudit, need, reqCtx } from './helpers'
 
-const OUD_METHA_LAT = 25.2397
-const OUD_METHA_LNG = 55.3119
+const OFFICE_LAT = 25.2397
+const OFFICE_LNG = 55.3119
 const OFFICE_RADIUS_M = 250
 
 function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -43,8 +43,8 @@ export const fieldGpsRoutes: FastifyPluginAsync = async app => {
     const user = req.user!
     const b = body<{ assigned_location?: string; purpose?: string; destination?: string; lat?: number; lng?: number; accuracy_m?: number }>(req)
     const location = String(b.assigned_location || b.destination || b.purpose || 'Bank / Client Meeting').trim()
-    const lat = Number(b.lat ?? OUD_METHA_LAT)
-    const lng = Number(b.lng ?? OUD_METHA_LNG)
+    const lat = Number(b.lat ?? OFFICE_LAT)
+    const lng = Number(b.lng ?? OFFICE_LNG)
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw bad('Valid GPS coordinates are required')
 
     const empRow = q.get<{ id: number }>(`SELECT id FROM employees WHERE user_id = ? AND deleted_at IS NULL`, user.id)
@@ -178,8 +178,8 @@ export const fieldGpsRoutes: FastifyPluginAsync = async app => {
     if (sig !== expected) throw bad('Invalid reception QR signature')
 
     if (b.lat !== undefined && b.lng !== undefined) {
-      const dist = haversineMeters(Number(b.lat), Number(b.lng), OUD_METHA_LAT, OUD_METHA_LNG)
-      if (dist > OFFICE_RADIUS_M) throw bad(`Outside Oud Metha HQ geofence (${dist}m away; max ${OFFICE_RADIUS_M}m)`)
+      const dist = haversineMeters(Number(b.lat), Number(b.lng), OFFICE_LAT, OFFICE_LNG)
+      if (dist > OFFICE_RADIUS_M) throw bad(`Outside the office geofence (${dist}m away; max ${OFFICE_RADIUS_M}m)`)
     }
 
     const nonceHash = crypto.createHash('sha256').update(String(nonce)).digest('hex')
@@ -398,7 +398,7 @@ export const fieldGpsRoutes: FastifyPluginAsync = async app => {
         designation: String(u.designation || canonical?.designation || 'Mortgage Advisor'),
         department: canonical?.department || 'Mortgage Advisory',
         joinDate: String(emp?.join_date || (u.created_at ? String(u.created_at).slice(0, 10) : '2025-01-15')),
-        seatLabel: liveRole === 'OWNER' ? 'Executive Boardroom · Oud Metha HQ' : `Desk #${idx + 1} · Al Nasr Plaza HQ`,
+        seatLabel: liveRole === 'OWNER' ? 'Executive Boardroom · Dubai HQ' : `Desk #${idx + 1} · Dubai HQ`,
         digitalCardSlug: slug,
         emiratesIdNo: String(emp?.emirates_id || `784-199${idx}-${1000000 + idx * 1357}-1`),
         emiratesIdExpiry: String(emp?.emirates_id_expiry || `${baseYear}-${monthPad}-18`),
@@ -432,7 +432,7 @@ export const fieldGpsRoutes: FastifyPluginAsync = async app => {
         warningsCount,
         devices: [
           { item: 'Betterway Corporate Workstation / Laptop', tag: `BW-IT-${100 + idx}`, status: 'Active' },
-          { item: 'Hikvision Biometric & Oud Metha Access Card', tag: `BW-ACC-${200 + idx}`, status: 'Active' },
+          { item: 'Hikvision Biometric Access Card', tag: `BW-ACC-${200 + idx}`, status: 'Active' },
           { item: 'Cloud PBX SIP Softphone Extension', tag: `EXT-${300 + idx}`, status: 'Provisioned' },
         ],
         complianceItems: [

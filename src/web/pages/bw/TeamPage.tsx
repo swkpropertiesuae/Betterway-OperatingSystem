@@ -164,7 +164,7 @@ export function TeamPage() {
     const leaveRemaining = Math.max(0, staff.annualLeaveQuotaDays - staff.annualLeaveTakenDays);
     setStudioDoc({
       title: `360° Staff HR Dossier — ${staff.name}`,
-      docCategory: 'DIFC & MOHRE People Operations',
+      docCategory: 'MOHRE People Operations',
       referenceCode: `BW-HR-${staff.empCode}`,
       issueDate: new Date().toISOString().slice(0, 10),
       clientName: `${staff.name} (${staff.designation})`,
@@ -245,7 +245,7 @@ export function TeamPage() {
   return (
     <CorporatePageTransition className="space-y-5">
       <PageHeader
-        eyebrow="DIFC & MOHRE People Operations"
+        eyebrow="MOHRE People Operations"
         title="Betterway Team Directory & 7-Tab 360° Staff HR Dossiers"
         subtitle="Full 360° employee dossiers (Identity, Emirates ID/Visa/DET expiry, 50/50 Commission Split, Active BW-REF Pipeline, Hikvision Attendance, Assets & NDA), MOHRE WPS (.SIF) & EOSB."
         actions={
@@ -548,7 +548,7 @@ export function TeamPage() {
                   <div className="p-3.5 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)]">
                     <div className="text-[10.5px] opacity-65">Hikvision Punches</div>
                     <div className="font-mono font-bold text-lg text-[#0E6954]">{active.attendanceDays}</div>
-                    <div className="text-[10px] opacity-70">Oud Metha Biometric</div>
+                    <div className="text-[10px] opacity-70">Office Biometric</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)]">
                     <div className="text-[10.5px] opacity-65">GPS Field Visits</div>

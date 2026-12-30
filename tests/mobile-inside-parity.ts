@@ -186,9 +186,9 @@ assert.match(manifestXml, /com\.betterwaymortgages\.inside\.live\.BwLiveReceiver
 assert.match(manifestXml, /com\.betterwaymortgages\.inside\.live\.BwBootReceiver/)
 assert.match(manifestXml, /com\.betterwaymortgages\.inside\.live\.IncomingCallActivity/)
 
-// 5. Locked Sovereign DIFC palette in theme.ts
+// 5. Locked Sovereign palette in theme.ts
 const themeSrc = readText(path.join(INSIDE_DIR, 'src/lib/theme.ts'))
-assert.match(themeSrc, /#f1efe9/i, 'theme.ts must use Sovereign DIFC alabaster canvas #F1EFE9')
+assert.match(themeSrc, /#f1efe9/i, 'theme.ts must use Sovereign alabaster canvas #F1EFE9')
 assert.match(themeSrc, /#ffffff/i, 'theme.ts must use pure white surface #FFFFFF')
 assert.match(themeSrc, /#070e1a/i, 'theme.ts must use Sovereign Midnight #070E1A')
 assert.match(themeSrc, /#0e6954/i, 'theme.ts must use Sovereign Emerald #0E6954')

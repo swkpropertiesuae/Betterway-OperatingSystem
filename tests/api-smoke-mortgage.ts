@@ -20,8 +20,6 @@ const { seedReference } = await import('../src/server/seed')
 const { setLocalStorageRootForTests } = await import('../src/server/integrations/storage')
 const { buildApp, COOKIE } = await import('../src/server/app')
 const { validateMeta } = await import('../src/shared/entities')
-const { BW_COMPANY_ADDRESS, BW_COMPANY_PHONE } = await import('../src/shared/corporate-footer')
-const { DEFAULT_LETTERHEAD_PRESETS } = await import('../src/shared/mortgage/document-studio-templates')
 const { isTrustedProxyPeer } = await import('../src/server/lib/website-security')
 const { dispatchPushWithLiveDedup } = await import('../src/server/routes/push')
 const { applySectionCustomization } = await import('../src/server/routes/studio')
@@ -44,8 +42,6 @@ try {
   // Task 2/4 polish checks
   assert.equal(isTrustedProxyPeer('not-an-ip'), false, 'Invalid peer string must fail net.isIP check')
   assert.equal(isTrustedProxyPeer('127.0.0.1'), true)
-  assert.equal(DEFAULT_LETTERHEAD_PRESETS[0]?.address, BW_COMPANY_ADDRESS, 'Letterhead preset 0 address must match BW_COMPANY_ADDRESS')
-  assert.equal(DEFAULT_LETTERHEAD_PRESETS[0]?.phone, BW_COMPANY_PHONE, 'Letterhead preset 0 phone must match BW_COMPANY_PHONE')
 
   await runInDb(testDb, async () => {
     assert.deepEqual(validateMeta(), [], 'validateMeta() must pass with zero errors')

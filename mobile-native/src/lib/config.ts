@@ -77,7 +77,7 @@ export const COMPANY = {
   whatsapp: '971551554680',
   email: 'contact@betterwaymortgages.com',
   supportEmail: 'support@betterwaymortgages.com',
-  address: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2, Dubai, UAE',
+  address: 'Dubai',
   licence: 'DET 1193921 · DUL CC5804',
   officeWifi: 'Betterway_Mortgage',
   hours: 'Mon–Fri 09:30–18:30 · Sat 10:00–16:00 GST',

@@ -13,7 +13,7 @@ interface Animated3dAppIconProps {
 
 /**
  * 60fps Native-Driver Animated 3D Betterway OS App Icon for Android.
- * Sovereign DIFC Midnight Navy, Emerald halo, and Champagne Gold specular sweep.
+ * Sovereign Midnight Navy, Emerald halo, and Champagne Gold specular sweep.
  */
 export function Animated3dAppIcon({ size = 84, glow = true, style }: Animated3dAppIconProps) {
   const [floatVal] = useState(() => new Animated.Value(0));

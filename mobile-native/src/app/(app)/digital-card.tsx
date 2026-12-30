@@ -108,7 +108,7 @@ export default function DigitalCardScreen() {
             {user?.email || COMPANY.email}
           </Text>
           <Text style={styles.licenceLine}>
-            {COMPANY.licence} · Office 603, Umm Hurair 2, Dubai
+            {COMPANY.licence} · {COMPANY.address}
           </Text>
         </View>
       </View>

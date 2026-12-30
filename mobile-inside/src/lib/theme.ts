@@ -1,5 +1,5 @@
 /**
- * Sovereign DIFC Palette for Betterway Inside:
+ * Sovereign Palette for Betterway Inside:
  * Locked corporate light theme matching Betterway OS v5 (#F1EFE9 alabaster canvas,
  * #FFFFFF crisp cards, #070E1A Sovereign Midnight ink, #0E6954 Sovereign Emerald brand,
  * #D7B158 Champagne Gold highlights).
@@ -78,7 +78,7 @@ const dark: typeof light = {
 
 export type Theme = typeof light;
 
-/** Dark palette retained for future parity; Betterway Inside ships locked in Sovereign DIFC light mode. */
+/** Dark palette retained for future parity; Betterway Inside ships locked in Sovereign light mode. */
 export const darkTheme = dark;
 
 export function useTheme(): Theme {

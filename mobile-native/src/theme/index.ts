@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { DEFAULT_OWNER_UI_CONFIG, useOwnerConfig } from '@/lib/owner-config';
 
-// Locked Sovereign DIFC Corporate Palette — Midnight Navy, Sovereign Emerald, Warm Alabaster & Champagne Gold.
+// Locked Sovereign Corporate Palette — Midnight Navy, Sovereign Emerald, Warm Alabaster & Champagne Gold.
 export const Brand = {
   navy: '#070E1A',
   navySurface: '#0F3F32',
@@ -31,7 +31,7 @@ function isDarkHex(hex: string): boolean {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.45;
 }
 
-// High-contrast Sovereign DIFC light corporate surfaces.
+// High-contrast Sovereign light corporate surfaces.
 const light = {
   scheme: 'light' as 'light' | 'dark',
   bg: '#F1EFE9',
@@ -89,7 +89,7 @@ const dark: typeof light = {
 export type Theme = typeof light;
 
 /**
- * Betterway OS Mobile always uses the locked Sovereign DIFC light corporate look,
+ * Betterway OS Mobile always uses the locked Sovereign light corporate look,
  * regardless of the handset's system dark-mode setting, so every screen stays consistent
  * across Android devices and mirrors Betterway OS Web and Betterway Inside.
  */

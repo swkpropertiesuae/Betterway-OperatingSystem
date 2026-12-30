@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { BwLogo } from '../BwBrand';
 import { BW_COMPANY_NAME } from '@shared/corporate-footer';
-import { DIFC_EASE } from './CorporatePrimitives21';
+import { BRAND_EASE } from './CorporatePrimitives21';
 
 export function BrandSplashScreen({ message = 'Loading Sovereign Mortgage Workspace…' }: { message?: string }) {
   return (
@@ -10,7 +10,7 @@ export function BrandSplashScreen({ message = 'Loading Sovereign Mortgage Worksp
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: DIFC_EASE }}
+        transition={{ duration: 0.28, ease: BRAND_EASE }}
         className="relative w-full max-w-sm rounded-3xl bg-[var(--bwos-surface,#FFFFFF)] border border-[var(--bwos-border,rgba(7,14,26,0.1))] p-8 shadow-lg text-center flex flex-col items-center gap-4 overflow-hidden"
       >
         <span

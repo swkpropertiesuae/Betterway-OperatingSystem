@@ -435,7 +435,7 @@ export const websiteCompatRoutes: FastifyPluginAsync = async app => {
       card.phone ? `TEL;TYPE=CELL,VOICE:${vcardEscape(card.phone)}` : '',
       card.email ? `EMAIL;TYPE=INTERNET,WORK:${vcardEscape(card.email)}` : '',
       `URL:https://${BW_COMPANY_PRIMARY_WEBSITE}`,
-      `ADR;TYPE=WORK:;;${vcardEscape(BW_COMPANY_ADDRESS)};Dubai;;UAE`,
+      `ADR;TYPE=WORK:;;;${vcardEscape(BW_COMPANY_ADDRESS)};;;`,
       'END:VCARD',
       '',
     ]

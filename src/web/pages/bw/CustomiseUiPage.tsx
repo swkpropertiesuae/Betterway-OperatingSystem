@@ -136,7 +136,7 @@ export function CustomiseUiPage() {
   } = useUiCustomiser();
 
   const [tab, setTab] = useState<StudioPageTab>('theme');
-  const [pdfPreset, setPdfPreset] = useState<LetterheadPreset>('executive-difc');
+  const [pdfPreset, setPdfPreset] = useState<LetterheadPreset>('executive');
   const [pdfStyle, setPdfStyle] = useState<LetterheadVisualStyle>('emerald-gold');
   const [pdfVis, setPdfVis] = useState<StudioVisibilityFlags>({ ...DEFAULT_STUDIO_VISIBILITY });
   const [pdfDisclaimer, setPdfDisclaimer] = useState(DEFAULT_DISCLAIMER_TEXT);
@@ -336,7 +336,7 @@ export function CustomiseUiPage() {
       {tab === 'theme' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <SectionCard title="Theme Polarity (Locked DIFC Palette)">
+            <SectionCard title="Theme Polarity (Locked Palette)">
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <button
                   type="button"

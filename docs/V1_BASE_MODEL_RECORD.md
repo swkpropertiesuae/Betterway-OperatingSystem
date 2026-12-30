@@ -21,7 +21,7 @@
 ## 2. Locked Architectural Invariants (`V1_INVARIANTS`)
 
 1. **Core Runtime Engine:** `Vite 7 + React 19 + Fastify 5` with SQLite WAL / PostgreSQL dual persistence (`PG_SCHEMA=betterway`).
-2. **Corporate Visual Identity:** `Sovereign DIFC` palette (`#F1EFE9` Warm Alabaster, `#FFFFFF` Pure White, `#070E1A` Midnight Banking Navy, `#0E6954` Sovereign Emerald, `#D7B158` Champagne Gold) paired exclusively with canonical sculpted emerald-gold logo assets under `/brand/`.
+2. **Corporate Visual Identity:** `Sovereign` palette (`#F1EFE9` Warm Alabaster, `#FFFFFF` Pure White, `#070E1A` Midnight Banking Navy, `#0E6954` Sovereign Emerald, `#D7B158` Champagne Gold) paired exclusively with canonical sculpted emerald-gold logo assets under `/brand/`.
 3. **Permanent Reference Numbering:** Immutable `BW-REF` prefix convention across borrower ledgers, mortgage cases, and audit logs.
 4. **Canonical Collapsible Sidebar Folder Order:**
    1. `pinned` — Pinned

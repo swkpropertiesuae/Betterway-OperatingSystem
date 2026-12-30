@@ -404,7 +404,7 @@ export const RBAC_PERMISSIONS: readonly RbacPermissionDef[] = [
     key: 'governance.field_gps_monitor',
     moduleId: 'owner_hr_governance',
     label: 'Monitor Live GPS Field Visits & Attendance',
-    description: 'Track advisor site visits, Hikvision punches, and Oud Metha geofence.',
+    description: 'Track advisor site visits, Hikvision punches, and the office geofence.',
     defaultRoles: ['OWNER', 'OFFICE_ADMIN', 'TEAM_MANAGER', 'OPERATIONS_MANAGER', 'HR_MANAGER'],
   },
   {

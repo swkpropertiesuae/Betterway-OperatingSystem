@@ -74,7 +74,7 @@ export function WordStudioPage() {
   const [title, setTitle] = useState('Underwriting Exception Justification Memo');
   const [refCode, setRefCode] = useState(`BW-REF-${new Date().getFullYear()}-000101`);
   const [rtl, setRtl] = useState(false);
-  const [letterheadPreset, setLetterheadPreset] = useState<LetterheadPreset>('executive-difc');
+  const [letterheadPreset, setLetterheadPreset] = useState<LetterheadPreset>('executive');
   const [busy, setBusy] = useState(false);
   const [studioOpen, setStudioOpen] = useState(false);
   const [studioDoc, setStudioDoc] = useState<StudioDocumentPayload | null>(null);

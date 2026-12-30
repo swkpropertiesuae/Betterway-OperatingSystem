@@ -4,10 +4,8 @@ import sanitizeHtml from 'sanitize-html'
 import { q } from '../db'
 import { createRecord, filterCaseLoginsForActor, getDef } from '../engine'
 import {
-  DEFAULT_LETTERHEAD_PRESETS,
   DOCUMENT_STUDIO_CATEGORIES,
   DOCUMENT_STUDIO_TEMPLATES,
-  type LetterheadAddressPreset,
 } from '../../shared/mortgage/document-studio-templates'
 import { BW_COMPANY_NAME, corporateFooterDetails } from '../../shared/corporate-footer'
 import { canAccessDocumentTemplates, isOwnerBwUser, resolveBwRole } from '../../shared/bw-staff-access'
@@ -83,7 +81,7 @@ export function buildPrintableHtml(title: string, bodyContent: string, customiza
       : `<div style="border-bottom:2px solid #C69F42;padding-bottom:10px;margin-bottom:16px">
            ${logoHtml}
            <div style="font-size:18px;font-weight:700;color:#0A1424">${name}</div>
-           ${show.headerAddress === false ? '' : `<div style="font-size:11px;color:#516075">${ov?.addressLine1 || details.addressLine1}, ${ov?.addressLine2 ?? details.addressLine2}</div>`}
+           ${show.headerAddress === false ? '' : `<div style="font-size:11px;color:#516075">${details.address}</div>`}
            ${show.headerContact === false ? '' : `<div style="font-size:11px;color:#0E6954">${ov?.phone || details.phone} | ${ov?.email || details.email} | ${ov?.website || details.primaryWebsite}</div>`}
          </div>`
 
@@ -112,6 +110,11 @@ export function buildPrintableHtml(title: string, bodyContent: string, customiza
   </body>
 </html>`
 }
+
+const LETTERHEAD_PRESET_IDS = ['executive', 'sovereign-minimal', 'banking-formal', 'arabic-bilingual']
+
+/** First known letterhead preset among the candidates; a saved id that no longer exists falls back to the flagship one. */
+const letterheadPreset = (...ids: Array<string | undefined>) => ids.find(id => id && LETTERHEAD_PRESET_IDS.includes(id)) ?? 'executive'
 
 export const studioRoutes: FastifyPluginAsync = async app => {
   app.get('/api/studio', async req => {
@@ -146,7 +149,6 @@ export const studioRoutes: FastifyPluginAsync = async app => {
     ]
     const lhRow = q.get<{ value: string }>(`SELECT value FROM settings WHERE key = ?`, 'studio_letterhead_config')
     const savedLh = safeJson<{
-      presets?: LetterheadAddressPreset[]
       defaultPreset?: string
       visualStyle?: string
     }>(lhRow?.value, {})
@@ -158,11 +160,9 @@ export const studioRoutes: FastifyPluginAsync = async app => {
       count: templates.length,
       templates,
       categories: DOCUMENT_STUDIO_CATEGORIES,
-      letterheadPresets: Array.isArray(savedLh.presets) && savedLh.presets.length === 4 ? savedLh.presets : DEFAULT_LETTERHEAD_PRESETS,
       letterheadConfig: {
-        defaultPreset: savedLh.defaultPreset || 'executive-difc',
+        defaultPreset: letterheadPreset(savedLh.defaultPreset),
         visualStyle: savedLh.visualStyle || 'emerald-gold',
-        presets: Array.isArray(savedLh.presets) && savedLh.presets.length === 4 ? savedLh.presets : DEFAULT_LETTERHEAD_PRESETS,
       },
       recentDocs,
     }
@@ -172,16 +172,14 @@ export const studioRoutes: FastifyPluginAsync = async app => {
     if (req.user?.party_id) throw forbidden('Staff access required')
     const lhRow = q.get<{ value: string }>(`SELECT value FROM settings WHERE key = ?`, 'studio_letterhead_config')
     const saved = safeJson<{
-      presets?: LetterheadAddressPreset[]
       defaultPreset?: string
       visualStyle?: string
       studioDefaults?: Record<string, unknown>
     }>(lhRow?.value, {})
     return {
       ok: true,
-      defaultPreset: saved.defaultPreset || 'executive-difc',
+      defaultPreset: letterheadPreset(saved.defaultPreset),
       visualStyle: saved.visualStyle || 'emerald-gold',
-      presets: Array.isArray(saved.presets) && saved.presets.length === 4 ? saved.presets : DEFAULT_LETTERHEAD_PRESETS,
       studioDefaults: saved.studioDefaults && typeof saved.studioDefaults === 'object' ? saved.studioDefaults : null,
     }
   })
@@ -191,32 +189,18 @@ export const studioRoutes: FastifyPluginAsync = async app => {
     const b = body<{
       defaultPreset?: string
       visualStyle?: string
-      presets?: LetterheadAddressPreset[]
       studioDefaults?: Record<string, unknown> | null
     }>(req)
-    const allowedPresets = new Set(['executive-difc', 'sovereign-minimal', 'banking-formal', 'arabic-bilingual'])
     const allowedStyles = new Set(['emerald-gold', 'midnight-navy', 'clean-alabaster'])
     const existingRow = q.get<{ value: string }>(`SELECT value FROM settings WHERE key = ?`, 'studio_letterhead_config')
     const prev = safeJson<{
-      presets?: LetterheadAddressPreset[]
       defaultPreset?: string
       visualStyle?: string
       studioDefaults?: Record<string, unknown>
     }>(existingRow?.value, {})
     const nextConfig = {
-      defaultPreset: b.defaultPreset && allowedPresets.has(b.defaultPreset) ? b.defaultPreset : prev.defaultPreset || 'executive-difc',
+      defaultPreset: letterheadPreset(b.defaultPreset, prev.defaultPreset),
       visualStyle: b.visualStyle && allowedStyles.has(b.visualStyle) ? b.visualStyle : prev.visualStyle || 'emerald-gold',
-      presets:
-        Array.isArray(b.presets) && b.presets.length === 4
-          ? b.presets.map((p, i) => ({
-              id: String(p.id || DEFAULT_LETTERHEAD_PRESETS[i]?.id || `preset-${i + 1}`).slice(0, 40),
-              label: String(p.label || DEFAULT_LETTERHEAD_PRESETS[i]?.label || `Preset ${i + 1}`).slice(0, 80),
-              address: String(p.address || '').slice(0, 240),
-              phone: String(p.phone || '').slice(0, 40),
-            }))
-          : prev.presets && prev.presets.length === 4
-            ? prev.presets
-            : DEFAULT_LETTERHEAD_PRESETS,
       studioDefaults:
         b.studioDefaults === null
           ? undefined
@@ -554,7 +538,7 @@ export const studioRoutes: FastifyPluginAsync = async app => {
         new Paragraph({
           children: [
             new TextRun({
-              text: `${details.addressLine1}, ${details.addressLine2} · ${details.phone} · ${details.primaryWebsite}`,
+              text: `${details.address} · ${details.phone} · ${details.primaryWebsite}`,
               size: 18,
               color: '516075',
             }),

@@ -130,7 +130,7 @@ export function ReceptionQrPosterPage() {
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{BW_COMPANY_NAME}</h1>
                     <div className="text-xs opacity-85 mt-0.5">
-                      Oud Metha Headquarters · Dubai, United Arab Emirates
+                      Dubai
                     </div>
                   </div>
                 </div>

@@ -8,7 +8,7 @@ export function distanceMeters(a: { latitude: number; longitude: number }, b: { 
   return Math.round(2 * R * Math.asin(Math.sqrt(h)));
 }
 
-/** Hardcoded Betterway_Mortgage Oud Metha office Wi-Fi router LAN subnet (10.255.254.0/24). */
+/** Hardcoded Betterway_Mortgage office Wi-Fi router LAN subnet (10.255.254.0/24). */
 export function isOfficeWifiLanIp(ip: string | null | undefined): boolean {
   const clean = String(ip || '').trim();
   const m = clean.match(/^10\.255\.254\.(\d{1,3})$/);

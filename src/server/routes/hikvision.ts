@@ -69,7 +69,7 @@ function parseHikvisionPayloads(body: unknown): HikvisionEventInput[] {
     if (!empNo && !email) continue
     const eventTime = clampString(item.eventTime ?? item.dateTime ?? acs.time ?? nowIso(), 64)
     const deviceSerial = clampString(
-      item.deviceSerial ?? acs.deviceSerialNo ?? acs.serialNo ?? item.deviceId ?? 'HIKVISION-OUDMETHA',
+      item.deviceSerial ?? acs.deviceSerialNo ?? acs.serialNo ?? item.deviceId ?? 'HIKVISION-HQ',
       80,
     )
     out.push({

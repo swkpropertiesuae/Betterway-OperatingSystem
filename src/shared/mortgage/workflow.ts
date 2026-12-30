@@ -92,7 +92,7 @@ export const ENQUIRY_CHANNELS = [
   'Property Finder',
   'Referral',
   'Phone Call',
-  'Walk-in (Oud Metha)',
+  'Walk-in',
   'Social Media',
   'Brokerage Partner Relay',
 ] as const;

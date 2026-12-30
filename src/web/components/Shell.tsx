@@ -27,7 +27,7 @@ import {
 import { BwLogo } from './BwBrand';
 import { StaffPhoto } from './ui/staff-photo';
 import { LogoAmbientBackground } from './motion/LogoAmbientBackground';
-import { DIFC_EASE } from './motion/CorporatePrimitives21';
+import { BRAND_EASE } from './motion/CorporatePrimitives21';
 import { AlarmCenter } from './AlarmCenter';
 import { LiveNotifications } from './LiveNotifications';
 import { CommandPalette } from './CommandPalette';
@@ -379,7 +379,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: DIFC_EASE }}
+                    transition={{ duration: 0.22, ease: BRAND_EASE }}
                     className="overflow-hidden"
                   >
                     <div className="bw-sidebar-subrail space-y-0.5 py-0.5">
@@ -397,7 +397,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                             {active && (
                               <motion.span
                                 layoutId={pillLayoutId}
-                                transition={{ duration: 0.22, ease: DIFC_EASE }}
+                                transition={{ duration: 0.22, ease: BRAND_EASE }}
                                 className="bw-sidebar-active-pill"
                                 aria-hidden="true"
                               />

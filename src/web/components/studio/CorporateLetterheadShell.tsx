@@ -13,7 +13,7 @@ import {
 } from '@shared/corporate-footer';
 
 export type LetterheadPreset =
-  | 'executive-difc'
+  | 'executive'
   | 'sovereign-minimal'
   | 'banking-formal'
   | 'arabic-bilingual';
@@ -27,7 +27,7 @@ export interface LetterheadPresetMeta {
 }
 
 export const LETTERHEAD_PRESETS: readonly LetterheadPresetMeta[] = [
-  { id: 'executive-difc', label: 'Executive DIFC', tagline: 'Flagship institutional banner & gold crest' },
+  { id: 'executive', label: 'Executive', tagline: 'Flagship institutional banner & gold crest' },
   { id: 'sovereign-minimal', label: 'Sovereign Minimal', tagline: 'Swiss-precision hairline & alabaster header' },
   { id: 'banking-formal', label: 'Banking Formal', tagline: 'Dual-column credit committee underwriting sheet' },
   { id: 'arabic-bilingual', label: 'Arabic Bilingual', tagline: 'English & Arabic dual corporate letterhead' },
@@ -152,7 +152,7 @@ export function CorporateLetterheadShell({
   clientName,
   clientPhone,
   clientEmail,
-  preset = 'executive-difc',
+  preset = 'executive',
   visualStyle = 'emerald-gold',
   config,
   footerNote,
@@ -161,7 +161,6 @@ export function CorporateLetterheadShell({
 }: CorporateLetterheadShellProps) {
   const details = corporateFooterDetails({
     company_name: config?.companyName,
-    company_address: config?.address,
     company_phone: config?.phone,
     company_email: config?.email,
     company_website: config?.website,
@@ -221,7 +220,7 @@ export function CorporateLetterheadShell({
       )}
 
       {/* Header per preset */}
-      {preset === 'executive-difc' && (
+      {preset === 'executive' && (
         <header
           className="relative px-6 py-5 border-b-2"
           style={{
@@ -555,10 +554,8 @@ export function CorporateLetterheadShell({
               <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#070E1A]">
                 Headquarters
               </div>
-              <div>{details.addressLine1}</div>
-              <div>
-                {details.addressLine2} · {BW_FEE_POLICY}
-              </div>
+              <div>{details.address}</div>
+              <div>{BW_FEE_POLICY}</div>
             </div>
             <div className="sm:text-center">
               <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#070E1A]">
@@ -639,7 +636,6 @@ export interface StandaloneHtmlInput {
   companyPhone?: string;
   companyEmail?: string;
   companyWebsite?: string;
-  companyAddress?: string;
   referenceCode: string;
   issueDate: string;
   advisorName: string;
@@ -672,13 +668,12 @@ export interface StandaloneHtmlInput {
   forWord?: boolean;
 }
 
-/** Builds a self-contained A4 print-safe & MS Word-compatible HTML document with Betterway Sovereign DIFC letterhead. */
+/** Builds a self-contained A4 print-safe & MS Word-compatible HTML document with Betterway Sovereign letterhead. */
 export function buildStandaloneLetterheadHtml(input: StandaloneHtmlInput): string {
   const tok = getStyleTokens(input.visualStyle);
   const vis = input.visibility ?? {};
   const details = corporateFooterDetails({
     company_name: input.companyName,
-    company_address: input.companyAddress,
     company_phone: input.companyPhone,
     company_email: input.companyEmail,
     company_website: input.companyWebsite,
@@ -843,7 +838,7 @@ export function buildStandaloneLetterheadHtml(input: StandaloneHtmlInput): strin
     ? `<div style="border-top:1px solid #DEDAD0;background:#FAF9F6;padding:12px 22px;font-size:9.5px;color:#516075">
       <table style="width:100%;border-collapse:collapse">
         <tr>
-          <td style="width:38%"><strong>HEADQUARTERS</strong><br/>${escHtml(details.addressLine1)}<br/>${escHtml(details.addressLine2)}</td>
+          <td style="width:38%"><strong>HEADQUARTERS</strong><br/>${escHtml(details.address)}<br/>${escHtml(BW_FEE_POLICY)}</td>
           <td style="width:32%;text-align:center"><strong>DIRECT CONTACT</strong><br/>${escHtml(details.phone)} · ${escHtml(details.email)}<br/><strong style="color:#0E6954">${escHtml(details.primaryWebsite)}</strong></td>
           <td style="width:30%;text-align:right"><strong>REGULATORY</strong><br/>${escHtml(details.name)}<br/>DET ${escHtml(details.detLicence)} · DUL ${escHtml(details.dulNumber)}</td>
         </tr>

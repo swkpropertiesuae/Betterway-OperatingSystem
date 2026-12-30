@@ -15,6 +15,7 @@ import {
 import { Badge, Button, Card, ErrorBanner, Field, Row, success, Txt, warn } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { COMPANY } from '@/lib/config';
 import { startFieldTracking } from '@/lib/field-tracking';
 import { useOfficeDistance } from '@/lib/geofence';
 import { Brand, radius, space, useTheme } from '@/lib/theme';
@@ -139,8 +140,7 @@ export default function CheckIn() {
   const ssidLabel = office.branch?.wifi_ssid || OFFICE_WIFI_SSID;
   const scheduleDisplay =
     office.schedule?.display || 'Mon–Fri 09:30–18:30 · Sat 10:00–16:00 GST (15m grace)';
-  const branchAddress =
-    office.branch?.address || 'Office 102, Metha Plaza Building B, Oud Metha, Dubai';
+  const branchAddress = COMPANY.address;
   const cameraActive =
     mode === 'scan_reception' && Boolean(permission?.granted) && status.kind === 'idle';
 
@@ -307,14 +307,14 @@ export default function CheckIn() {
                       {office.wifiVerified
                         ? `Office Wi-Fi Verified (${ssidLabel})`
                         : office.inside
-                          ? 'HQ Geofence Verified (Oud Metha)'
+                          ? 'HQ Geofence Verified'
                           : 'Mobile / Field Duty Check-In'}
                     </Txt>
                     <Txt variant="caption" tone="muted">
                       {office.wifiVerified
                         ? `LAN ${office.localIp || 'verified'} · Instant 1-tap attendance unlocked`
                         : office.inside
-                          ? `Within ${office.distance ?? 0}m of Oud Metha HQ`
+                          ? `Within ${office.distance ?? 0}m of HQ`
                           : `Not on ${ssidLabel} Wi-Fi — add an optional client/bank visit note or scan Reception QR`}
                     </Txt>
                   </View>
@@ -324,7 +324,7 @@ export default function CheckIn() {
                   label="Shift / Client Visit Note (Optional)"
                   value={dutyNote}
                   onChangeText={setDutyNote}
-                  placeholder="e.g. Morning desk shift / Morning bank RM meeting at DIFC"
+                  placeholder="e.g. Morning desk shift / Morning bank RM meeting"
                   maxLength={200}
                 />
 
@@ -384,7 +384,7 @@ export default function CheckIn() {
                     Allow Camera for Reception QR
                   </Txt>
                   <Txt variant="caption" tone="muted" style={{ textAlign: 'center' }}>
-                    Scan the live 20-second Reception Kiosk QR or the printed Wall Poster QR at Oud Metha HQ.
+                    Scan the live 20-second Reception Kiosk QR or the printed Wall Poster QR at HQ.
                   </Txt>
                   <Button title="Grant Camera Access" onPress={requestPermission} style={{ alignSelf: 'stretch' }} />
                 </View>
@@ -453,7 +453,7 @@ export default function CheckIn() {
                 ) : null}
 
                 <Txt variant="caption" tone="muted" style={{ textAlign: 'center' }}>
-                  Present this signed QR to the Reception Kiosk scanner or Hikvision terminal at Oud Metha HQ.
+                  Present this signed QR to the Reception Kiosk scanner or Hikvision terminal at HQ.
                 </Txt>
                 <Button title="Refresh Signed Badge" kind="secondary" small onPress={loadBadge} />
               </View>

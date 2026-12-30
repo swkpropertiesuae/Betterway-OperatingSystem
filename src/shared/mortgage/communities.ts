@@ -93,7 +93,7 @@ export const UAE_COMMUNITIES: UaeCommunity[] = [
   c('dubai-sports-city', 'Dubai Sports City', 'Apartments', 'Various developers', 1180, 8.1, 'High', 'مدينة دبي الرياضية', 'dubai', 5),
   c('dubai-silicon-oasis-dso', 'Dubai Silicon Oasis (DSO)', 'Apartments', 'DSOA, Deyaar, Ellington', 1210, 7.9, 'High', 'واحة دبي للسيليكون', 'dubai', 5),
   c('the-greens-and-views', 'The Greens & The Views', 'Apartments', 'Emaar', 1880, 6.8, 'Very High', 'ذا غرينز آند فيوز', 'dubai', 0),
-  c('difc-and-sheikh-zayed-road', 'DIFC & Sheikh Zayed Road', 'Apartments', 'DIFC, Meraas, Al Habtoor', 2780, 6.5, 'Very High', 'مركز دبي المالي', 'dubai', 0),
+  c('sheikh-zayed-road', 'Sheikh Zayed Road', 'Apartments', 'Meraas, Al Habtoor', 2780, 6.5, 'Very High', 'شارع الشيخ زايد', 'dubai', 0),
   c('yas-island', 'Yas Island', 'Mixed', 'Aldar', 1890, 6.7, 'Very High', 'جزيرة ياس', 'abu-dhabi', 1),
   c('saadiyat-island', 'Saadiyat Island', 'Mixed', 'Aldar', 2740, 5.8, 'Very High', 'جزيرة السعديات', 'abu-dhabi', 1),
   c('al-reem-island', 'Al Reem Island', 'Apartments', 'Aldar, Tamouh, Imkan', 1460, 7.3, 'Very High', 'جزيرة الريم', 'abu-dhabi', 1),

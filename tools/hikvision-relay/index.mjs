@@ -1,9 +1,9 @@
 /**
- * Betterway Mortgages LLC — Oud Metha Office Hikvision Door Fingerprint LAN Relay
- * Polls the Office 603 (Umm Hurair 2 / Oud Metha) Hikvision Access Control Terminal via standard ISAPI AcsEvent
+ * Betterway Mortgages LLC — Office Hikvision Door Fingerprint LAN Relay
+ * Polls the office Hikvision Access Control Terminal via standard ISAPI AcsEvent
  * and forwards HMAC-SHA256 signed check-in events to Betterway OS (os.betterwaymortgages.ae).
  *
- * Run on any always-on PC on the Oud Metha office LAN:
+ * Run on any always-on PC on the office LAN:
  *   node tools/hikvision-relay/index.mjs
  */
 import crypto from 'node:crypto';
@@ -194,7 +194,7 @@ async function pollHikvision() {
 }
 
 assertSafeWebhookUrl(OS_WEBHOOK_URL);
-console.log(`Betterway Oud Metha Hikvision Relay active -> ${OS_WEBHOOK_URL} (poll ${POLL_MS}ms)`);
+console.log(`Betterway Hikvision Relay active -> ${OS_WEBHOOK_URL} (poll ${POLL_MS}ms)`);
 setInterval(() => {
   void pollHikvision();
 }, POLL_MS);

@@ -44,7 +44,7 @@ function blank(existing: Invoice[]): Invoice {
     dueDate: dueDubai,
     currency: 'AED',
     status: 'Draft',
-    seller: last?.seller ?? { ...emptyParty(), name: 'Betterway Mortgages LLC', company: 'Betterway Mortgages LLC', address: 'Al Nasr Plaza, Oud Metha, Dubai, UAE' },
+    seller: { ...(last?.seller ?? { ...emptyParty(), name: 'Betterway Mortgages LLC', company: 'Betterway Mortgages LLC' }), address: 'Dubai' },
     client: emptyParty(),
     payTo: last?.payTo ?? { ...emptyBank(), accountName: 'Betterway Mortgages LLC' },
     clientBank: emptyBank(),

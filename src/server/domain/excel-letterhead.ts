@@ -68,7 +68,7 @@ export function applyExcelPrintHeaderFooter(ws: ExcelJS.Worksheet, opts: ExcelLe
 
   ws.headerFooter = {
     oddHeader: `&L&"IBM Plex Sans,Bold"&8&K0E6954${details.name}&C&"IBM Plex Sans,Bold"&8&K8A6518${wm}&R&"IBM Plex Sans"&8&K516075${opts.title}`,
-    oddFooter: `&L&"IBM Plex Sans"&7.5&K516075${ref}${details.addressLine1}, ${details.addressLine2}&C&"IBM Plex Sans"&7.5&K0E6954${details.website} · ${details.phone}&R&"IBM Plex Sans,Bold"&7.5&K0A1424Page &P of &N`,
+    oddFooter: `&L&"IBM Plex Sans"&7.5&K516075${ref}${details.address}&C&"IBM Plex Sans"&7.5&K0E6954${details.website} · ${details.phone}&R&"IBM Plex Sans,Bold"&7.5&K0A1424Page &P of &N`,
   }
 }
 
@@ -88,7 +88,7 @@ export function applyExcelCorporateHeader(wb: ExcelJS.Workbook, ws: ExcelJS.Work
   c1.alignment = { vertical: 'middle', horizontal: 'left', indent: 6 }
 
   const line2Parts = [
-    showAddr ? `${details.addressLine1}, ${details.addressLine2}` : null,
+    showAddr ? details.address : null,
     showContact ? `${details.phone} · ${BW_COMPANY_EMAIL} · ${details.website}` : null,
   ].filter(Boolean)
 
@@ -150,7 +150,7 @@ export function appendExcelCorporateFooter(ws: ExcelJS.Worksheet, opts: ExcelLet
   const lastCol = ws.getColumn(Math.max(2, opts.colCount)).letter
   ws.addRow([])
   const f1 = ws.addRow([
-    `${details.name} · DET Licence ${details.detLicence} · DUL ${details.dulNumber} · ${details.addressLine1}, ${details.addressLine2}`,
+    `${details.name} · DET Licence ${details.detLicence} · DUL ${details.dulNumber} · ${details.address}`,
   ])
   ws.mergeCells(`A${f1.number}:${lastCol}${f1.number}`)
   const c = ws.getCell(`A${f1.number}`)

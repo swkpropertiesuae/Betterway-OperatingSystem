@@ -30,40 +30,6 @@ export interface DocumentStudioTemplate {
   body_template: string;
 }
 
-export interface LetterheadAddressPreset {
-  id: string;
-  label: string;
-  address: string;
-  phone: string;
-}
-
-export const DEFAULT_LETTERHEAD_PRESETS: LetterheadAddressPreset[] = [
-  {
-    id: 'oud-metha-hq',
-    label: 'Umm Hurair 2 HQ (Oud Metha)',
-    address: BW_COMPANY_ADDRESS,
-    phone: BW_COMPANY_PHONE,
-  },
-  {
-    id: 'difc-desk',
-    label: 'DIFC Private Advisory Desk',
-    address: 'Gate Avenue, South Zone, DIFC · Dubai, United Arab Emirates',
-    phone: '+971 4 334 8810',
-  },
-  {
-    id: 'business-bay',
-    label: 'Business Bay Client Lounge',
-    address: 'Bay Square, Building 8, Business Bay · Dubai, United Arab Emirates',
-    phone: '+971 4 334 8820',
-  },
-  {
-    id: 'abu-dhabi',
-    label: 'Abu Dhabi Advisory Branch',
-    address: 'Al Maryah Island, Abu Dhabi Global Market Square · Abu Dhabi, UAE',
-    phone: '+971 2 645 8800',
-  },
-];
-
 export const DOCUMENT_STUDIO_CATEGORIES: Array<{
   id: DocumentStudioCategoryId;
   num: string;

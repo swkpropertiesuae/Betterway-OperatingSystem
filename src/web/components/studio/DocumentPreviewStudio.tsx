@@ -164,14 +164,14 @@ export function loadStudioPresetLocal(): StudioSavedPreset {
     const raw = localStorage.getItem(STUDIO_PRESET_KEY);
     if (!raw) {
       return {
-        preset: 'executive-difc',
+        preset: 'executive',
         visualStyle: 'emerald-gold',
         visibility: { ...DEFAULT_STUDIO_VISIBILITY },
       };
     }
     const parsed = JSON.parse(raw) as Partial<StudioSavedPreset>;
     return {
-      preset: parsed.preset || 'executive-difc',
+      preset: LETTERHEAD_PRESETS.find((p) => p.id === parsed.preset)?.id ?? 'executive',
       visualStyle: parsed.visualStyle || 'emerald-gold',
       visibility: { ...DEFAULT_STUDIO_VISIBILITY, ...(parsed.visibility || {}) },
       disclaimerText: parsed.disclaimerText,
@@ -179,7 +179,7 @@ export function loadStudioPresetLocal(): StudioSavedPreset {
     };
   } catch {
     return {
-      preset: 'executive-difc',
+      preset: 'executive',
       visualStyle: 'emerald-gold',
       visibility: { ...DEFAULT_STUDIO_VISIBILITY },
     };
@@ -470,7 +470,7 @@ export function DocumentPreviewStudio({
 }) {
   const [railTab, setRailTab] = useState<'visibility' | 'fields' | 'blocks'>('visibility');
   const [inlineEditMode, setInlineEditMode] = useState(true);
-  const [preset, setPreset] = useState<LetterheadPreset>('executive-difc');
+  const [preset, setPreset] = useState<LetterheadPreset>('executive');
   const [visualStyle, setVisualStyle] = useState<LetterheadVisualStyle>('emerald-gold');
   const [vis, setVis] = useState<StudioVisibilityFlags>({ ...DEFAULT_STUDIO_VISIBILITY });
 
@@ -787,7 +787,7 @@ export function DocumentPreviewStudio({
 
   const handleResetPreset = async () => {
     const resetData: StudioSavedPreset = {
-      preset: 'executive-difc',
+      preset: 'executive',
       visualStyle: 'emerald-gold',
       visibility: { ...DEFAULT_STUDIO_VISIBILITY },
       disclaimerText: DEFAULT_DISCLAIMER_TEXT,

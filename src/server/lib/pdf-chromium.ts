@@ -163,7 +163,7 @@ function buildFooterTemplate(opts: {
 
 /**
  * Pure-JS A4 PDF fallback using pdf-lib when Chromium is unavailable in local dev/CI test containers.
- * Respects View / Hide / Edit customization flags and Sovereign DIFC letterhead details.
+ * Respects View / Hide / Edit customization flags and Sovereign letterhead details.
  */
 async function renderFallbackPdfLib(opts: {
   title: string
@@ -203,7 +203,7 @@ async function renderFallbackPdfLib(opts: {
     page.drawText(companyName, { x: 40, y, size: 13, font: fontBold, color: rgb(0.027, 0.055, 0.102) })
     y -= 16
     if (show.headerAddress !== false) {
-      page.drawText(`${details.addressLine1}, ${details.addressLine2}`, {
+      page.drawText(details.address, {
         x: 40,
         y,
         size: 8.5,
@@ -287,7 +287,7 @@ async function renderFallbackPdfLib(opts: {
   return Buffer.from(await doc.save())
 }
 
-/** Render one of the app's own print pages to PDF using Chromium with Sovereign DIFC footer & customization. */
+/** Render one of the app's own print pages to PDF using Chromium with Sovereign footer & customization. */
 export async function renderPrintPdf(
   printPath: string,
   cookie: { name: string; value: string },
@@ -379,7 +379,7 @@ export async function renderPrintPdf(
 
 /**
  * Renders a self-contained Document Studio HTML document via Chromium (or pdf-lib fallback when Chromium is not installed)
- * using Sovereign DIFC corporatePdfFooter and View/Hide/Edit DocumentCustomization controls.
+ * using Sovereign corporatePdfFooter and View/Hide/Edit DocumentCustomization controls.
  */
 export async function renderHtmlPdf(
   html: string,

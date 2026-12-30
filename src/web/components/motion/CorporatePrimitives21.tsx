@@ -2,7 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Loader2 } from 'lucide-react';
 
-export const DIFC_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** Subtle Champagne-Gold / Sovereign Emerald rotating border beam (respects prefers-reduced-motion). */
 export function BorderBeam({
@@ -127,7 +127,7 @@ export function AnimatedTabRail<T extends string>({
             {active && (
               <motion.span
                 layoutId={pillId}
-                transition={{ duration: 0.22, ease: DIFC_EASE }}
+                transition={{ duration: 0.22, ease: BRAND_EASE }}
                 className="absolute inset-0 rounded-lg bg-[var(--bwos-surface,#FFFFFF)] dark:bg-[#0E6954] border border-[var(--bwos-border,rgba(7,14,26,0.09))] dark:border-[#D7B158]/40 shadow-xs"
               />
             )}
@@ -147,7 +147,7 @@ export function AnimatedTabRail<T extends string>({
   );
 }
 
-/** Crisp DIFC input wrapper with subtle emerald focus aura. */
+/** Crisp input wrapper with subtle emerald focus aura. */
 export function InteractiveField({
   label,
   htmlFor,
@@ -306,7 +306,7 @@ export function FormProgressStrip({
         <motion.div
           initial={false}
           animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.24, ease: DIFC_EASE }}
+          transition={{ duration: 0.24, ease: BRAND_EASE }}
           className={`h-full rounded-full ${
             complete
               ? 'bg-gradient-to-r from-[#0E6954] to-[#179373]'
@@ -379,7 +379,7 @@ export function AnimatedNumber({
   );
 }
 
-/** Crisp DIFC page container entrance (220ms, zero overshoot). */
+/** Crisp page container entrance (220ms, zero overshoot). */
 export function CorporatePageTransition({
   children,
   className = '',
@@ -391,7 +391,7 @@ export function CorporatePageTransition({
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: DIFC_EASE }}
+      transition={{ duration: 0.22, ease: BRAND_EASE }}
       className={className}
     >
       {children}

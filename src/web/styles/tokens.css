@@ -1,5 +1,5 @@
 /* =====================================================================================
-   Betterway OS — Locked Sovereign DIFC Design System (v4.1.0-sovereign-difc)
+   Betterway OS — Locked Sovereign Design System (v4.1.0-sovereign)
    80% Warm Editorial Alabaster & Pure White Surfaces (#f1efe9 / #ffffff)
    15% Midnight Banking Navy Executive Surfaces (#070e1a -> #0c1524 -> #021125)
    5%  Sovereign Champagne Gold (#d7b158) & WCAG-AA Sovereign Emerald (#0e6954 / #179373)
@@ -14,7 +14,7 @@
   --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Betterway Sovereign DIFC Locked Institutional Tokens */
+  /* Betterway Sovereign Locked Institutional Tokens */
   --bw-primary: #0e6954;
   --fy-a: var(--bw-primary);
   --fy-950: #070e1a;
@@ -117,7 +117,7 @@
   --bw-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --bw-motion-fast: 180ms;
 
-  /* Compatibility Aliases mapped onto Locked Sovereign DIFC Tokens */
+  /* Compatibility Aliases mapped onto Locked Sovereign Tokens */
   --bg: var(--bw-bg);
   --bg-white: #ffffff;
   --bg-offwhite: var(--bw-canvas-tint);

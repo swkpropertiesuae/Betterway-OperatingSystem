@@ -2,7 +2,7 @@ import React from 'react';
 import { BwEmblem } from '../BwBrand';
 
 /**
- * Sovereign DIFC Corporate Animated Architectural Background.
+ * Sovereign Corporate Animated Architectural Background.
  * Dual-mode:
  *  - `login`: Deep Midnight Navy & Sovereign Emerald ambient wash with compass arcs and subtle gold horizon hairline.
  *  - `os`: Ultra-low opacity corporate silk wash so financial ledgers, forms & tables remain 100% crisp and legible.

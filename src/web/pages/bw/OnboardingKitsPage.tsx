@@ -303,7 +303,7 @@ const ROLE_BLUEPRINTS: Record<BwRole, RoleTrackBlueprint> = {
       'Verify latest Android APK & iOS Safari PWA install flows on /mobile-apps, /get-app, and /get-inside.',
     ],
     days306090: [
-      'Day 30: Maintain 100% Sovereign DIFC brand consistency (DET 1193921 · DUL CC5804 · AED 0 Residential Client Fee).',
+      'Day 30: Maintain 100% Sovereign brand consistency (DET 1193921 · DUL CC5804 · AED 0 Residential Client Fee).',
       'Day 60: Optimize organic & campaign lead-to-eligibility conversion funnels with Sales Team Manager.',
       'Day 90: Complete Betterway Academy Certification and quarterly cybersecurity / PDPL webhook audit.',
     ],
@@ -724,7 +724,7 @@ export function OnboardingKitsPage() {
       clientPhone: formatUaePhone(selectedMember.phone),
       advisorName: std.companyName,
       advisorTitle: `DET Licence ${std.detLicence} · DUL ${std.dulNumber} · ${std.domain}`,
-      executiveSummary: `Official Sovereign DIFC onboarding pack dynamically generated from live Betterway OS database credentials for ${selectedMember.name} (${selectedMember.empCode} · ${selectedMember.roleLabel}). Governs UAE statutory duty schedule (${std.dutySchedule.summary}), mandatory HR Vault uploads, authorized Owner RBAC desks, and Web/Mobile operating standards.`,
+      executiveSummary: `Official Sovereign onboarding pack dynamically generated from live Betterway OS database credentials for ${selectedMember.name} (${selectedMember.empCode} · ${selectedMember.roleLabel}). Governs UAE statutory duty schedule (${std.dutySchedule.summary}), mandatory HR Vault uploads, authorized Owner RBAC desks, and Web/Mobile operating standards.`,
       metrics: [
         { label: 'Employee Code', value: selectedMember.empCode },
         { label: 'Role Tier', value: selectedMember.role },
@@ -834,14 +834,14 @@ export function OnboardingKitsPage() {
         { name: `${slug}/09-${slug}.vcf`, data: generateStaffVCard(assetProfile) },
       ];
 
-      // Include original studio DIFC portrait file when present
+      // Include original studio portrait file when present
       if (selectedMember?.avatarUrl) {
         try {
           const pRes = await fetch(selectedMember.avatarUrl, { credentials: 'same-origin' });
           if (pRes.ok) {
             const pBytes = new Uint8Array(await pRes.arrayBuffer());
             const ext = selectedMember.avatarUrl.toLowerCase().endsWith('.webp') ? 'webp' : 'jpg';
-            entries.unshift({ name: `${slug}/00-${slug}-studio-difc-portrait.${ext}`, data: pBytes });
+            entries.unshift({ name: `${slug}/00-${slug}-studio-portrait.${ext}`, data: pBytes });
           }
         } catch {
           /* ignore optional raw portrait fetch */
@@ -915,7 +915,7 @@ export function OnboardingKitsPage() {
           'DocumentPreviewStudio Controls: Every proposal, calculator sheet, HR dossier, and onboarding kit opens in DocumentPreviewStudio where you can edit any text/table cell inline and toggle visibility of logos, licence headers, KPI strips, notes, or signatures.',
           'Blind Proposal Mode: Mask bank names as "Tier-1 UAE Bank A / B / C" when presenting initial rate structures before mandate sign-off.',
           'Multi-Format Export: Export any studio packet in 1 click to Print / Chromium PDF, Word (.doc/.docx), Standalone Letterhead HTML, CSV, or WhatsApp executive summary.',
-          'Customise UI (/customise-ui): Switch between Warm DIFC Alabaster Light (#F1EFE9) and Midnight Navy Dark (#070E1A), toggle English LTR / Arabic RTL, and pin favorite desks.',
+          'Customise UI (/customise-ui): Switch between Warm Alabaster Light (#F1EFE9) and Midnight Navy Dark (#070E1A), toggle English LTR / Arabic RTL, and pin favorite desks.',
         ],
       },
       {
@@ -984,7 +984,7 @@ export function OnboardingKitsPage() {
     <CorporatePageTransition className="space-y-5 min-w-0">
       <div data-testid="onboarding-kits-page" className="space-y-5 min-w-0">
         <PageHeader
-          eyebrow="Sovereign DIFC People & Brand Enablement"
+          eyebrow="Sovereign People & Brand Enablement"
           title="Onboarding & Digital Asset Kits Hub"
           subtitle={`Live database-driven role onboarding kits, Betterway OS Web & Mobile operating manuals, and 1-click personal brand assets · DET ${BW_DET_LICENCE} · DUL ${BW_DUL_NUMBER}.`}
           badge={<StatusPill label="Live DB Synced · Zero Static Names" tone="emerald" />}
@@ -1852,15 +1852,15 @@ export function OnboardingKitsPage() {
               </div>
             </SpotlightSurface>
 
-            {/* Asset 1 & Asset 6: Studio DIFC Portrait / Square Avatar + Vertical CR80 Office ID Lanyard Badge */}
+            {/* Asset 1 & Asset 6: Studio Portrait / Square Avatar + Vertical CR80 Office ID Lanyard Badge */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               <div className="lg:col-span-6 min-w-0">
                 <SectionCard
-                  title="1. Studio DIFC Portrait & 1080×1080 Square Avatar"
+                  title="1. Studio Portrait & 1080×1080 Square Avatar"
                   subtitle={
                     selectedMember.avatarUrl
-                      ? 'Regenerated DIFC studio portrait + framed 1080×1080 corporate avatar'
-                      : 'Sovereign DIFC monogram avatar (automatically upgrades when studio portrait is present)'
+                      ? 'Regenerated studio portrait + framed 1080×1080 corporate avatar'
+                      : 'Sovereign monogram avatar (automatically upgrades when studio portrait is present)'
                   }
                   actions={<ImageIcon className="w-4 h-4 text-[#0E6954]" />}
                 >
@@ -2041,7 +2041,7 @@ export function OnboardingKitsPage() {
 
             {/* Asset 3: Executive Alabaster Cotton Business Card */}
             <SectionCard
-              title="3. Executive Alabaster Cotton Business Card — 600gsm Warm DIFC Stock"
+              title="3. Executive Alabaster Cotton Business Card — 600gsm Warm Stock"
               subtitle="CR80 1050×662 Alabaster & Sovereign Emerald front and QR back"
               actions={<Award className="w-4 h-4 text-[#0E6954]" />}
             >

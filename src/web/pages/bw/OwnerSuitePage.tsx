@@ -137,7 +137,7 @@ export function OwnerSuitePage() {
 
   // Field GPS visits
   const [fieldSessions, setFieldSessions] = useState<Array<Record<string, unknown>>>([]);
-  const [visitLocation, setVisitLocation] = useState('Emirates NBD Priority Desk — DIFC');
+  const [visitLocation, setVisitLocation] = useState('Emirates NBD Priority Desk');
   const [visitPurpose, setVisitPurpose] = useState('FOL Sign-Off & Manager Cheque Verification');
   const [visitLat, setVisitLat] = useState('25.2121');
   const [visitLng, setVisitLng] = useState('55.2806');
@@ -184,7 +184,7 @@ export function OwnerSuitePage() {
   const [propertyLabel, setPropertyLabel] = useState('');
   const [privateToMeOnly, setPrivateToMeOnly] = useState(true);
   const [sealDocTitle, setSealDocTitle] = useState('');
-  const [sealReason, setSealReason] = useState('Official DIFC / Bank Undertaking Sign-Off');
+  const [sealReason, setSealReason] = useState('Official Bank Undertaking Sign-Off');
 
   const parsedBulk = useMemo(() => parseBulkLeadText(bulkText), [bulkText]);
 

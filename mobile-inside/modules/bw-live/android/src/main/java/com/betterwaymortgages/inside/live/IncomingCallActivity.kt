@@ -22,7 +22,7 @@ import java.lang.ref.WeakReference
 
 /**
  * Full-screen lock-screen incoming LiveKit/PBX call UI for Betterway Inside.
- * Styled in Sovereign DIFC light palette (#F1EFE9 canvas, #070E1A ink, #0E6954 Emerald, #D7B158 Gold).
+ * Styled in Sovereign light palette (#F1EFE9 canvas, #070E1A ink, #0E6954 Emerald, #D7B158 Gold).
  */
 class IncomingCallActivity : Activity() {
   companion object {
@@ -149,7 +149,7 @@ class IncomingCallActivity : Activity() {
     finish()
   }
 
-  // ------------------------------------------------------------------ Sovereign DIFC UI
+  // ------------------------------------------------------------------ Sovereign UI
 
   private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 

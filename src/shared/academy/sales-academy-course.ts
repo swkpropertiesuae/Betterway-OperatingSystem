@@ -117,7 +117,7 @@ export const SALES_CLASS_LESSONS: readonly SalesVideoLesson[] = [
     targetPositions: ['Mortgage Advisors', 'Team Manager', 'Operations Manager', 'HR Manager', 'IT & Marketing Lead'],
     learningObjectives: [
       'Articulate Betterway’s 3-pillar competitive wedge against Huspy, Holo, and direct bank branches in under 30 seconds.',
-      'Apply the Sovereign DIFC voice standard ("calm senior banker on your side") across every call, WhatsApp, and email.',
+      'Apply the Sovereign voice standard ("calm senior banker on your side") across every call, WhatsApp, and email.',
       'Shift prospects from "what is your lowest rate?" to total 5-year ownership cost (fixed rate + revert margin + floor + life cover + fees).',
       'Explain clearly why Betterway is 100% pure-play neutral and never competes with referring Dubai RERA real estate agents.',
     ],
@@ -191,7 +191,7 @@ export const SALES_CLASS_LESSONS: readonly SalesVideoLesson[] = [
       },
       {
         id: 's01-q3',
-        question: 'Which client-facing phrasing aligns with Betterway’s locked Sovereign DIFC brand voice?',
+        question: 'Which client-facing phrasing aligns with Betterway’s locked Sovereign brand voice?',
         options: [
           '"Unlock exclusive zero-fee guaranteed mortgage deals today!"',
           '"The bank pays us. You don’t. Here is what your fixed rate reverts to after year three."',

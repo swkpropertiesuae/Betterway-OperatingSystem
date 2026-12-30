@@ -66,7 +66,7 @@ if (Platform.OS !== 'web' && !TaskManager.isTaskDefined(GEOFENCE_TASK)) {
     await Notifications.scheduleNotificationAsync({
       content: entered
         ? {
-            title: 'Arrived at Betterway HQ (Oud Metha)',
+            title: 'Arrived at Betterway HQ',
             body: 'Connect to Betterway_Mortgage Wi-Fi and tap to check in instantly.',
             sound: 'default',
             categoryIdentifier: 'bw_attendance_action',

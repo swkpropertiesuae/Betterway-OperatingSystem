@@ -201,7 +201,8 @@ assert.equal(BW_DUL_NUMBER, 'CC5804')
 assert.equal(BW_COMPANY_PHONE, '+971 55 155 4680')
 assert.equal(BW_COMPANY_EMAIL, 'info@betterwaymortgages.ae')
 assert.equal(BW_COMPANY_PRIMARY_WEBSITE, 'betterwaymortgages.ae')
-assert.ok(BW_COMPANY_ADDRESS.includes('Office 603, B1'))
+assert.equal(BW_COMPANY_ADDRESS, 'Dubai')
+assert.equal(corporateFooterDetails({ company_address: 'Office 9, Some Tower' } as object).address, 'Dubai', 'A saved address must not override the hardcoded one')
 assert.ok(BW_COMPANY_HOURS.includes('Mon–Fri 9:30 AM – 6:30 PM'))
 assert.equal(BW_BRAND_COLORS.midnight.toUpperCase(), '#070E1A')
 assert.equal(BW_BRAND_COLORS.emerald.toUpperCase(), '#0E6954')
@@ -222,13 +223,13 @@ assert.ok(pdfFooter.includes('#D7B158'))
 assert.ok(!/swk|51517|al\s*saqr/i.test(pdfFooter), 'corporatePdfFooter must contain zero SWK/51517/Al Saqr strings')
 
 // 3. Brand Asset Map
-assert.equal(BRAND_VERSION, 'v4.1.0-sovereign-difc')
+assert.equal(BRAND_VERSION, 'v4.1.0-sovereign')
 assert.ok(BRAND.logoLight.startsWith('/brand/betterway-logo-horizontal-light-transparent.svg'))
 assert.ok(BRAND.logoDark.startsWith('/brand/betterway-logo-horizontal-dark-transparent.svg'))
 assert.ok(BRAND.icon.startsWith('/brand/betterway-icon.svg'))
 assert.ok(BRAND.favicon.startsWith('/brand/betterway-favicon.svg'))
 
-// 4. Locked Sovereign DIFC CSS Tokens
+// 4. Locked Sovereign CSS Tokens
 const tokensCss = readText('src/web/styles/tokens.css')
 assert.match(tokensCss, /--bw-bg:\s*#f1efe9/i)
 assert.match(tokensCss, /--bw-card:\s*#ffffff/i)
@@ -319,7 +320,15 @@ for (const rel of filesToScan) {
   }
 }
 
-console.log('PASS: Task 1 brand-governance verified (9 staff / 7 roles, DIFC palette, corporate footer, zero SWK leakage).')
+// 8. The address is "Dubai" only and the word DIFC is gone from the OS, both apps and the print kits.
+// Kept on purpose: the area list that reads what clients type, and the serial the door-terminal relay stamps on punches.
+const wordingFiles = [...filesToScan, ...['mobile-native/src', 'mobile-inside/src', 'mobile-inside/modules', 'print-kits', 'tools'].flatMap(d => collectFiles(d))]
+for (const rel of wordingFiles) {
+  const txt = readText(rel).replace("  'DIFC',\n  'MBR City',", '').replace('DS-K1T342MFX-OUDMETHA', '')
+  assert.doesNotMatch(txt, /difc|oud[ _-]?metha|umm hurair|bu haleeba|al nasr plaza|metha plaza|office 603/i, `Old address or DIFC wording in ${rel}`)
+}
+
+console.log('PASS: Task 1 brand-governance verified (9 staff / 7 roles, locked palette, corporate footer, zero SWK leakage).')
 
 // Office Admin: every non-owner-locked permission, company-wide case view, never Owner.
 {

@@ -1317,7 +1317,7 @@ export function InsideApp() {
                 required
                 value={groupTitle}
                 onChange={(e) => setGroupTitle(e.target.value)}
-                placeholder="Group Name (e.g. DIFC High-Value Buyouts)"
+                placeholder="Group Name (e.g. High-Value Buyouts)"
                 className="w-full h-9 px-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400"
               />
               <select

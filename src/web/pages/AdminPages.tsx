@@ -443,11 +443,11 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div className="sm:col-span-2 lg:col-span-3">
-                  <label className="block font-semibold mb-1">Headquarters Street Address</label>
+                  <label className="block font-semibold mb-1">Address</label>
                   <input
                     type="text"
-                    value={strVal('company_address', BW_COMPANY_ADDRESS)}
-                    onChange={(e) => setField('company_address', e.target.value)}
+                    disabled
+                    value={BW_COMPANY_ADDRESS}
                     className="w-full h-9 px-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]"
                   />
                 </div>

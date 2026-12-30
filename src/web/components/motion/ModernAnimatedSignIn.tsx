@@ -1,6 +1,6 @@
 import React, { memo, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { DIFC_EASE } from './CorporatePrimitives21';
+import { BRAND_EASE } from './CorporatePrimitives21';
 
 /** Subtle gold-emerald hairline highlight under institutional CTA controls. */
 export const BottomGradient = () => (
@@ -33,7 +33,7 @@ export const BoxReveal = memo(function BoxReveal({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.34, delay, ease: DIFC_EASE }}
+        transition={{ duration: 0.34, delay, ease: BRAND_EASE }}
       >
         {children}
       </motion.div>
@@ -41,7 +41,7 @@ export const BoxReveal = memo(function BoxReveal({
   );
 });
 
-/** Concentric Sovereign DIFC compass rings for architectural login backdrop. */
+/** Concentric Sovereign compass rings for architectural login backdrop. */
 export const Ripple = memo(function Ripple({
   mainCircleSize = 180,
   mainCircleOpacity = 0.22,

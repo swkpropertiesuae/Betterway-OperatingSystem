@@ -428,7 +428,7 @@ export const DEMO_MORTGAGE_SCENARIOS: readonly DemoMortgageScenario[] = [
     borrowerName: 'Marcus Lindqvist',
     borrowerProfile: 'salaried',
     nationality: 'Swedish Resident',
-    employerOrCompany: 'Nordic Maritime Logistics DIFC',
+    employerOrCompany: 'Nordic Maritime Logistics',
     community: 'Jumeirah Islands',
     project: 'Cluster 19 · Upgraded 4BR Villa',
     transactionType: 'Resale Purchase (Secondary)',

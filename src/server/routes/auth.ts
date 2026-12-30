@@ -273,7 +273,7 @@ export const authRoutes: FastifyPluginAsync = async app => {
       tagline: 'UAE Mortgage Advisory & Bank Placement OS',
       detLicence: s.company_trade_license || BW_DET_LICENCE,
       dulNumber: s.company_dul || BW_DUL_NUMBER,
-      address: s.company_address || BW_COMPANY_ADDRESS,
+      address: BW_COMPANY_ADDRESS,
       phone: s.company_phone || BW_COMPANY_PHONE,
       email: s.company_email || BW_COMPANY_EMAIL,
       feePolicy: BW_FEE_POLICY,

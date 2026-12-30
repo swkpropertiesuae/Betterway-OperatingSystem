@@ -438,10 +438,10 @@ export const ACADEMY_MODULES: readonly AcademyModule[] = [
       },
       {
         id: 'q8-3',
-        question: 'Which office Wi-Fi network is locked for Oud Metha QR Attendance verification?',
+        question: 'Which office Wi-Fi network is locked for office QR Attendance verification?',
         options: ['Any café Wi-Fi', 'Betterway_Mortgage (10.255.254.0/24)', 'Home 4G hotspot'],
         correctIndex: 1,
-        explanation: 'Office attendance is strictly locked to Betterway_Mortgage (5 GHz, Gateway 10.255.254.1) + Oud Metha GPS geofence.',
+        explanation: 'Office attendance is strictly locked to Betterway_Mortgage (5 GHz, Gateway 10.255.254.1) + the office GPS geofence.',
       },
     ],
   },
@@ -812,7 +812,7 @@ export const STAFF_ROLE_CHECKLISTS: readonly RoleChecklistSpec[] = [
       morning: [
         'Open Owner Home (/os) & Executive Dashboard — review overnight bank reverts & red-flagged leads.',
         'Approve pending Leave Requests, Expense Claims & Payout Requests in Decisions (/os/approvals).',
-        'Check Attendance Feed (#attendance-checkin) confirming full Oud Metha team check-in on Betterway_Mortgage Wi-Fi.',
+        'Check Attendance Feed (#attendance-checkin) confirming full office team check-in on Betterway_Mortgage Wi-Fi.',
       ],
       perDeal: [
         'Review automated Owner Briefings generated whenever a bank reverts or issues Pre-Approval / FOL.',
@@ -909,7 +909,7 @@ export const STAFF_ROLE_CHECKLISTS: readonly RoleChecklistSpec[] = [
     owner: 'HR & Licensing Manager',
     cadence: {
       morning: [
-        'Review Oud Metha Reception QR Attendance Feed & late-flag exceptions after 09:15 AM GST.',
+        'Review Reception QR Attendance Feed & late-flag exceptions after 09:15 AM GST.',
         'Process incoming Leave Requests and update Staff HR Records.',
       ],
       perDeal: [
@@ -955,7 +955,7 @@ export const STAFF_ROLE_CHECKLISTS: readonly RoleChecklistSpec[] = [
     owner: 'Office Admin',
     cadence: {
       morning: [
-        'Launch Full-Screen Fixed Reception QR Kiosk (/os/qr-scanner) at Office 603 Reception Desk.',
+        'Launch Full-Screen Fixed Reception QR Kiosk (/os/qr-scanner) at the office Reception Desk.',
         'Verify Petty Cash Float cash-in-hand count and hospitality supplies for client visits.',
       ],
       perDeal: [

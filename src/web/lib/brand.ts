@@ -1,12 +1,12 @@
 /**
- * Official Betterway Mortgages Locked Brand Identity System (v4.1.0-sovereign-difc).
+ * Official Betterway Mortgages Locked Brand Identity System (v4.1.0-sovereign).
  * Anchored strictly to the official sculpted emerald-gold `b` house logo assets in `public/brand/`.
  *  - Warm Alabaster Canvas:  #F1EFE9  (80% Private-Banking Surface)
  *  - Midnight Banking Navy:  #070E1A  (15% Executive Panel / Primary Authority)
  *  - Sovereign Emerald:      #0E6954  (WCAG AA Pass / Live Status / Interactive Accent)
  *  - Champagne Gold:         #D7B158  (5% Hairline / Emblem / Executive Badge)
  */
-export const BRAND_VERSION = 'v4.1.0-sovereign-difc' as const
+export const BRAND_VERSION = 'v4.1.0-sovereign' as const
 
 const v = (assetPath: string) => `${assetPath}?v=${BRAND_VERSION}`
 

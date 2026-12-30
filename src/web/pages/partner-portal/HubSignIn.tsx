@@ -24,7 +24,7 @@ import {
   AnimatedTabRail,
   BorderBeam,
   CorporateActionButton,
-  DIFC_EASE,
+  BRAND_EASE,
   InteractiveField,
   SpotlightSurface,
 } from '../../components/motion/CorporatePrimitives21';
@@ -182,7 +182,7 @@ function NewsBulletin() {
             key={`${n.url}-${i}`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, delay: Math.min(i, 8) * 0.03, ease: DIFC_EASE }}
+            transition={{ duration: 0.25, delay: Math.min(i, 8) * 0.03, ease: BRAND_EASE }}
           >
             <a
               href={n.url}
@@ -438,7 +438,7 @@ export function HubSignIn({ notice, onSignedIn }: { notice: string | null; onSig
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: DIFC_EASE }}
+                  transition={{ duration: 0.2, ease: BRAND_EASE }}
                 >
                   {appliedAs ? (
                     <div className="space-y-3 py-2 text-center">

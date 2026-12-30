@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { Eye, EyeOff, Pin, Search } from 'lucide-react';
 import { launcherApps } from '../bw/nav';
 import { Animated3dAppIcon } from '../components/motion/Animated3dAppIcon';
-import { CorporatePageTransition, DIFC_EASE, SpotlightSurface } from '../components/motion/CorporatePrimitives21';
+import { CorporatePageTransition, BRAND_EASE, SpotlightSurface } from '../components/motion/CorporatePrimitives21';
 import { HomeBoard } from '../components/HomeBoard';
 import { HomeExpenseSheet } from '../components/HomeExpenseSheet';
 import { HomeNotificationsCard } from '../components/HomeNotificationsCard';
@@ -76,7 +76,7 @@ export function Launcher() {
             key={cat.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, delay: Math.min(catIdx * 0.04, 0.2), ease: DIFC_EASE }}
+            transition={{ duration: 0.24, delay: Math.min(catIdx * 0.04, 0.2), ease: BRAND_EASE }}
           >
             <SectionCard title={cat.title} subtitle={cat.subtitle}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -91,7 +91,7 @@ export function Launcher() {
                       transition={{
                         duration: 0.2,
                         delay: Math.min(idx * 0.02, 0.16),
-                        ease: DIFC_EASE,
+                        ease: BRAND_EASE,
                       }}
                     >
                       <SpotlightSurface

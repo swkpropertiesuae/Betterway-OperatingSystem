@@ -49,8 +49,8 @@ self.addEventListener('fetch', event => {
   }
 })
 
-const ICON = '/brand/betterway-app-icon-192.png?v=v4.1.0-sovereign-difc'
-const BADGE = '/brand/betterway-app-icon-192.png?v=v4.1.0-sovereign-difc'
+const ICON = '/brand/betterway-app-icon-192.png?v=v4.1.0-sovereign'
+const BADGE = '/brand/betterway-app-icon-192.png?v=v4.1.0-sovereign'
 let unread = 0
 
 self.addEventListener('push', event => {

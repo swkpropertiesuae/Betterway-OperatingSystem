@@ -420,7 +420,7 @@ export const COMPANY_VAULT_CHECKLIST: readonly VaultChecklistSlot[] = [
     defaultAuthority: 'Commercial Landlord / Dubai Land Department',
     mandatory: true,
     hasExpiry: true,
-    guidance: 'Executed commercial office lease for Office 603, B1, Umm Hurair 2, Dubai HQ.',
+    guidance: 'Executed commercial office lease for the Dubai HQ.',
   },
   {
     docKey: 'cbuae_regulatory_registration',
@@ -465,7 +465,7 @@ export const COMPANY_VAULT_CHECKLIST: readonly VaultChecklistSlot[] = [
     defaultAuthority: 'Betterway Mortgage Broker L.L.C',
     mandatory: true,
     hasExpiry: false,
-    guidance: 'Specimen company stamp register, Sovereign DIFC letterhead masters, and seal custody log.',
+    guidance: 'Specimen company stamp register, Sovereign letterhead masters, and seal custody log.',
   },
 ] as const;
 

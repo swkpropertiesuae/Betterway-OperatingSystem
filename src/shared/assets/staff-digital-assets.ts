@@ -9,8 +9,6 @@
 
 import {
   BW_COMPANY_ADDRESS,
-  BW_COMPANY_ADDRESS_LINE1,
-  BW_COMPANY_ADDRESS_LINE2,
   BW_COMPANY_EMAIL,
   BW_COMPANY_NAME,
   BW_COMPANY_PHONE,
@@ -55,7 +53,7 @@ export const CARD_FINISHES: Record<CardFinishId, CardFinishPalette> = {
   'executive-cotton': {
     id: 'executive-cotton',
     name: 'Executive Cotton — Alabaster & Emerald',
-    subtitle: '600gsm Warm DIFC Cotton Stock · Sovereign Emerald & Gold Foil',
+    subtitle: '600gsm Warm Cotton Stock · Sovereign Emerald & Gold Foil',
     bg: '#F1EFE9',
     bgSecondary: '#FFFFFF',
     ink: '#070E1A',
@@ -162,7 +160,7 @@ export function generateStaffVCard(staff: DigitalCardStaffProfile, origin = getS
     `URL:${cardUrl}`,
     `URL;TYPE=COMPANY:https://${BW_COMPANY_PRIMARY_WEBSITE}`,
     ...(safeLinkedIn ? [`X-SOCIALPROFILE;TYPE=linkedin:${safeLinkedIn}`] : []),
-    `ADR;TYPE=WORK:;;${escVCard(BW_COMPANY_ADDRESS)};Dubai;;UAE`,
+    `ADR;TYPE=WORK:;;;${escVCard(BW_COMPANY_ADDRESS)};;;`,
     `NOTE:${escVCard(`DET Licence #${BW_DET_LICENCE} | DUL ${BW_DUL_NUMBER} | ${BW_FEE_POLICY}${staff.department ? ` | ${staff.department}` : ''}`)}`,
     'END:VCARD',
   ].join('\r\n');
@@ -216,7 +214,7 @@ function circularPortraitOrMonogramSvg(opts: {
 }
 
 /**
- * 1080x1080 High-DPI Sovereign DIFC Square Avatar SVG (frames studio portrait when available, or monogram crest).
+ * 1080x1080 High-DPI Sovereign Square Avatar SVG (frames studio portrait when available, or monogram crest).
  */
 export function generateSquareAvatarSvg(
   staff: DigitalCardStaffProfile,
@@ -270,7 +268,7 @@ export function generateSquareAvatarSvg(
 }
 
 /**
- * Print-ready CR80 (1050x662px) Business Card FRONT SVG (incorporating circular DIFC portrait when available).
+ * Print-ready CR80 (1050x662px) Business Card FRONT SVG (incorporating circular portrait when available).
  */
 export function generateBusinessCardFrontSvg(
   staff: DigitalCardStaffProfile,
@@ -341,7 +339,7 @@ export function generateBusinessCardFrontSvg(
   <text x="986" y="468" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="${p.ink}">${escXml(BW_FEE_POLICY.toUpperCase())}</text>
   <text x="986" y="498" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="${p.muted}">DET Licence ${escXml(BW_DET_LICENCE)} · DUL ${escXml(BW_DUL_NUMBER)}</text>
   <text x="986" y="528" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="${p.muted}">24 UAE Banking Partners · CBUAE Aligned</text>
-  <text x="986" y="588" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="${p.muted}">${escXml(BW_COMPANY_ADDRESS_LINE1)}, ${escXml(BW_COMPANY_ADDRESS_LINE2)}</text>
+  <text x="986" y="588" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="${p.muted}">${escXml(BW_COMPANY_ADDRESS)}</text>
   ${staff.empCode ? `<text x="64" y="588" font-family="monospace" font-size="12" fill="${p.muted}">ID: ${escXml(staff.empCode)}</text>` : ''}
 </svg>`;
 }

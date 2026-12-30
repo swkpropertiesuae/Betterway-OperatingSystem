@@ -1,11 +1,11 @@
-# Betterway Mortgages OS — Locked Sovereign DIFC Baseline Record (`v4.1.0-sovereign-difc`)
+# Betterway Mortgages OS — Locked Sovereign Baseline Record (`v4.1.0-sovereign`)
 
 > **Status:** Locked Corporate Brand, Lifecycle & CBUAE Formulas Reference (enforced by `tests/brand-governance.ts` and `tests/cbuae-mortgage-math.ts`)  
 > **Code Anchors:** [`src/shared/corporate-footer.ts`](../src/shared/corporate-footer.ts) · [`src/web/lib/brand.ts`](../src/web/lib/brand.ts) · [`src/shared/mortgage/cbuae-math.ts`](../src/shared/mortgage/cbuae-math.ts)
 
 ---
 
-## 1. Sovereign DIFC Corporate Identity
+## 1. Sovereign Corporate Identity
 
 - **Official Canonical Logo (LOCKED):** Sculpted emerald-teal & brushed gold `b` emblem with glossy black house (gold roof, chimney & door) paired with bold `betterway` + spaced gold `M O R T G A G E S` (`public/brand/betterway-logo-horizontal-light-transparent.svg`, `public/brand/betterway-logo-horizontal-dark-transparent.svg`, `public/brand/betterway-icon.svg`, `public/brand/betterway-favicon.svg`). Legacy retired squircle logo subfolders are permanently prohibited.
 - **80 / 15 / 5 Colour Architecture (`src/web/styles/tokens.css`):**
@@ -16,7 +16,7 @@
 - **Official Corporate Credentials:**
   - Legal Name: `Betterway Mortgage Broker L.L.C` (Trading as `Betterway Mortgages`)
   - Dubai DET Licence: `1193921` (`DUL CC5804`) — Activity: `Mortgage Broker`
-  - Office Address: `Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2, Dubai` (as defined in `BW_COMPANY_ADDRESS`)
+  - Office Address: `Dubai` only, never a building, street or office number (hardcoded as `BW_COMPANY_ADDRESS`)
   - Fee Policy: `AED 0 Client Broker Fee`
 
 ---

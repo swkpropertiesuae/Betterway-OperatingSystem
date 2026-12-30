@@ -116,7 +116,7 @@ function rowHighlightClass(row: ColdCallRow): string {
 
 function waTemplateUrl(row: ColdCallRow): string {
   const digits = row.phone.replace(/\D/g, '');
-  const text = `Hello ${row.full_name || 'there'}, this is Betterway Mortgages DIFC. Following up regarding UAE mortgage pre-approval & live 2026 bank rates (0% broker fee). Would you have 3 minutes to review your best 3-bank options?`;
+  const text = `Hello ${row.full_name || 'there'}, this is Betterway Mortgages. Following up regarding UAE mortgage pre-approval & live 2026 bank rates (0% broker fee). Would you have 3 minutes to review your best 3-bank options?`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 

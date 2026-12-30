@@ -9,7 +9,7 @@ import { ToastProvider } from './lib/toast';
 import { UiCustomizationProvider } from './lib/uiCustomization';
 import './index.css';
 
-// Enforce Sovereign DIFC Light mode (#F1EFE9 Alabaster) as default prior to mount
+// Enforce Sovereign Light mode (#F1EFE9 Alabaster) as default prior to mount
 if (typeof document !== 'undefined') {
   try {
     const raw = localStorage.getItem('bwos_ui_prefs_v1');

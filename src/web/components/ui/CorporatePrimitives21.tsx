@@ -23,7 +23,7 @@ export function SovereignMonogramSeal() {
   );
 }
 
-export function DifcHairlineRule({ label }: { label?: string }) {
+export function HairlineRule({ label }: { label?: string }) {
   return (
     <div className="flex items-center gap-3 my-4">
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D7B158]/60 to-[var(--bwos-border,rgba(7,14,26,0.12))]" />
@@ -58,7 +58,7 @@ export function CorporateRibbonHeader({
           )}
           <div className="text-lg font-bold tracking-tight truncate">{title}</div>
           <div className="text-[11px] text-slate-300 truncate">
-            {BW_COMPANY_NAME} — DIFC Gate Avenue & Dubai Mainland
+            {BW_COMPANY_NAME} — Dubai
           </div>
         </div>
       </div>

@@ -15,8 +15,13 @@ export interface UiPreferences {
   uppercaseHeadings: boolean;
   hideWatermark: boolean;
   hiddenCards: string[];
-  accentPreset: 'sovereign-difc' | 'emerald-clean' | 'midnight-executive';
+  accentPreset: (typeof ACCENT_PRESETS)[number];
 }
+
+const ACCENT_PRESETS = ['sovereign', 'emerald-clean', 'midnight-executive'] as const;
+
+/** A saved accent id that no longer exists counts as the default. */
+const knownAccent = (id: unknown) => ACCENT_PRESETS.find((a) => a === id) ?? 'sovereign';
 
 const UI_PREFS_KEY = 'bwos_ui_prefs_v1';
 
@@ -31,7 +36,7 @@ export const DEFAULT_UI_PREFS: UiPreferences = {
   uppercaseHeadings: false,
   hideWatermark: false,
   hiddenCards: [],
-  accentPreset: 'sovereign-difc',
+  accentPreset: 'sovereign',
 };
 
 function loadStoredPrefs(): UiPreferences {
@@ -43,6 +48,7 @@ function loadStoredPrefs(): UiPreferences {
       ...DEFAULT_UI_PREFS,
       ...parsed,
       hiddenCards: Array.isArray(parsed.hiddenCards) ? parsed.hiddenCards : [],
+      accentPreset: knownAccent(parsed.accentPreset),
     };
   } catch {
     return { ...DEFAULT_UI_PREFS };
@@ -170,6 +176,7 @@ export function UiCustomizationProvider({ children }: { children: React.ReactNod
       ...prev,
       ...serverPrefs,
       hiddenCards: Array.isArray(serverPrefs.hiddenCards) ? serverPrefs.hiddenCards : prev.hiddenCards,
+      accentPreset: knownAccent(serverPrefs.accentPreset ?? prev.accentPreset),
     }));
   }, []);
 

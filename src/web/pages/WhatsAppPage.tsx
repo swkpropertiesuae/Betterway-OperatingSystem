@@ -8,7 +8,7 @@ export function WhatsAppPage() {
   const [phone, setPhone] = useState('+971 50 ');
   const [template, setTemplate] = useState('PRE_APPROVAL_CHECKLIST');
   const [body, setBody] = useState(
-    'Dear Client, thank you for speaking with Betterway Mortgages (DIFC). Please share your Emirates ID, Passport, and 6-month bank statements via your encrypted Client Portal.',
+    'Dear Client, thank you for speaking with Betterway Mortgages. Please share your Emirates ID, Passport, and 6-month bank statements via your encrypted Client Portal.',
   );
 
   function openWhatsApp(e: React.FormEvent) {
@@ -27,7 +27,7 @@ export function WhatsAppPage() {
       <PageHeader
         eyebrow="Omnichannel Comms"
         title="WhatsApp Desk"
-        subtitle="Pre-approved DIFC client messaging templates for KYC collection, valuations & FOL milestones."
+        subtitle="Pre-approved client messaging templates for KYC collection, valuations & FOL milestones."
       />
       <SectionCard title="Compose Borrower WhatsApp Message">
         <form onSubmit={openWhatsApp} className="space-y-3 text-xs">

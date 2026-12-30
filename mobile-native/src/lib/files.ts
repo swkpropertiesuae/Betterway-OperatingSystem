@@ -51,8 +51,8 @@ interface Letterhead {
 // Same defaults as the web OS (src/lib/workspace/exporters.ts); the Owner's saved company letterhead wins.
 const DEFAULT_LETTERHEAD: Letterhead = {
   company: 'Betterway Mortgages LLC',
-  tagline: 'Mortgage Advisory · Dubai, United Arab Emirates',
-  address: 'Al Nasr Plaza, Plot 319-310, Oud Metha Road, Dubai, UAE',
+  tagline: 'Mortgage Advisory',
+  address: 'Dubai',
   phone: '+971 55 155 4680',
   email: '',
   web: 'betterwaymortgages.ae',
@@ -63,7 +63,7 @@ async function companyLetterhead(): Promise<Letterhead> {
   try {
     const d = await api<{ letterhead?: Partial<Letterhead> }>('/office/letterhead');
     const saved = Object.fromEntries(Object.entries(d.letterhead ?? {}).filter(([, v]) => v));
-    return { ...DEFAULT_LETTERHEAD, ...saved };
+    return { ...DEFAULT_LETTERHEAD, ...saved, address: DEFAULT_LETTERHEAD.address };
   } catch {
     return DEFAULT_LETTERHEAD;
   }

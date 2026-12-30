@@ -13,7 +13,7 @@ let lastAlertAt = 0;
 
 /**
  * Home-screen update notice for Betterway OS Mobile: polls `/api/v1/mobile/update-status`,
- * pops an hourly alert when a newer Android build is live, and keeps a Sovereign DIFC banner
+ * pops an hourly alert when a newer Android build is live, and keeps a Sovereign banner
  * on Home directing straight to the Betterway OS release download.
  */
 export function AppUpdateBanner() {

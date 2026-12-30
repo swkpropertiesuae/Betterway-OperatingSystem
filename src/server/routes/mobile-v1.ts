@@ -39,6 +39,7 @@ function writeKvJson(key: string, val: unknown): void {
     nowIso(),
   )
 }
+import { BW_COMPANY_ADDRESS } from '../../shared/corporate-footer'
 import { isOwnerBwUser, resolveBwRole } from '../../shared/bw-staff-access'
 import { getDefaultLiveRatesSnapshot } from '../../shared/mortgage/live-rates'
 import {
@@ -105,9 +106,9 @@ function getHeadOfficeBranchConfig() {
   const lng = Number(row?.gps_lng)
   const rad = Number(row?.geofence_radius_m)
   return {
-    code: String(row?.code || 'HQ-OUDMETHA'),
-    name: String(row?.name || 'Betterway Mortgages HQ · Oud Metha'),
-    address: String(row?.address || 'Office 102, Metha Plaza Building B, Oud Metha, Dubai, UAE'),
+    code: String(row?.code || 'DXB'),
+    name: 'Betterway Mortgages HQ',
+    address: BW_COMPANY_ADDRESS,
     wifi_ssid: String(row?.wifi_ssid || 'Betterway_Mortgage'),
     wifi_public_ips: String(row?.wifi_public_ips || ''),
     latitude: Number.isFinite(lat) && lat !== 0 ? lat : DEFAULT_HQ_LAT,

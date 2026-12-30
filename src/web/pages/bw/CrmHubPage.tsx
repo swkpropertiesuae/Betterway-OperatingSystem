@@ -489,7 +489,7 @@ export function CrmHubPage() {
                 <option value="WhatsApp">WhatsApp</option>
                 <option value="Partner Agency Referral">Partner Agency Referral</option>
                 <option value="Developer Referral">Developer Referral</option>
-                <option value="Walk-in">DIFC Walk-In</option>
+                <option value="Walk-in">Walk-In</option>
                 <option value="Inbound Call">Inbound Call</option>
                 <option value="Cold Call">Cold Call</option>
               </select>

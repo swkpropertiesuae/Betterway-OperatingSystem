@@ -102,7 +102,7 @@ export function ReceptionQrPage({ kioskMode = false }: { kioskMode?: boolean }) 
         </div>
 
         <SectionCard
-          title={kioskMode ? 'Oud Metha HQ Reception Check-In Kiosk' : 'Betterway Reception Attendance QR'}
+          title={kioskMode ? 'Reception Check-In Kiosk' : 'Betterway Reception Attendance QR'}
           subtitle={`${clock.weekday}, ${clock.date} • ${clock.time} GST (20s HMAC Window)`}
           actions={
             <ActionButton variant="secondary" size="sm" icon={<RefreshCw className="w-3.5 h-3.5" />} onClick={refreshToken}>

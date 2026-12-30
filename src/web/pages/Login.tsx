@@ -32,7 +32,7 @@ import {
   AnimatedTabRail,
   BorderBeam,
   CorporateActionButton,
-  DIFC_EASE,
+  BRAND_EASE,
   InteractiveField,
   SpotlightSurface,
 } from '../components/motion/CorporatePrimitives21';
@@ -208,11 +208,11 @@ export function Login() {
     <div className="relative min-h-screen w-full bg-[var(--bwos-bg,#F1EFE9)] text-[var(--bwos-ink,#070E1A)] flex flex-col lg:flex-row overflow-x-hidden">
       <LogoAmbientBackground variant="login" />
 
-      {/* Left DIFC Architectural Hero with ModernAnimatedSignIn TechOrbitDisplay */}
+      {/* Left Architectural Hero with ModernAnimatedSignIn TechOrbitDisplay */}
       <div className="relative z-10 lg:w-[49%] bg-[#070E1A] text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-[#D7B158]/25">
         <img
           src="/images/hero-dubai-residence.webp"
-          alt="Dubai DIFC Skyline"
+          alt="Dubai skyline"
           className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#070E1A]/95 via-[#071A24]/90 to-[#0E6954]/65 pointer-events-none" />
@@ -220,7 +220,7 @@ export function Login() {
         <div className="relative z-10 flex items-center justify-between gap-2">
           <BwLogo variant="master" style={{ height: 34 }} tone="dark" />
           <span className="px-3 py-1 rounded-full bg-[#D7B158]/15 border border-[#D7B158]/40 text-[#D7B158] text-[10px] font-bold uppercase tracking-[0.16em]">
-            DIFC Regulated
+            DET Licensed
           </span>
         </div>
 
@@ -346,7 +346,7 @@ export function Login() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: DIFC_EASE }}
+                    transition={{ duration: 0.2, ease: BRAND_EASE }}
                     className="space-y-4"
                   >
                     <InteractiveField
@@ -481,7 +481,7 @@ export function Login() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: DIFC_EASE }}
+                    transition={{ duration: 0.2, ease: BRAND_EASE }}
                   >
                     <QrCodeScanLogin onAuthenticated={handleQrAuthenticated} />
                   </motion.div>

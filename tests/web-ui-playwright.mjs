@@ -130,7 +130,7 @@ try {
     if (res.status() >= 500) server500s.push(`${res.status()} ${res.url()}`)
   })
 
-  // 1. Verify /login renders Betterway DIFC brand + official logo SVG
+  // 1. Verify /login renders Betterway brand + official logo SVG
   await page.goto(`${baseUrl}/login`, { waitUntil: 'networkidle' })
   await page.waitForSelector('input[type="email"]', { timeout: 10000 })
   const loginBody = await page.locator('body').innerText()

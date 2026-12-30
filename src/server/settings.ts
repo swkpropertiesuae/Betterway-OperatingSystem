@@ -194,13 +194,13 @@ export const SETTING_DEFAULTS: Record<string, any> = {
   vapid_private_key: '',
   fcm_service_account_json: '',
   push_hide_preview_global: false,
-  // --- Office Reception QR & Office Wi-Fi Anti-Loophole Security (Oud Metha / Umm Hurair 2)
+  // --- Office Reception QR & Office Wi-Fi Anti-Loophole Security
   office_wifi_ssid: 'Betterway_Mortgage',
   office_wifi_bssid: '9C:C7:D3:B8:75:FC',
   office_wifi_public_ips: '',
   office_wifi_gateway_ip: '10.255.254.1',
   office_wifi_strict_ip: true,
-  office_gps_name: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2, Dubai',
+  office_gps_name: BW_COMPANY_ADDRESS,
   office_gps_lat: '25.2397',
   office_gps_lng: '55.3119',
   office_gps_radius_m: 150,
@@ -435,7 +435,6 @@ export function hmacWithAppSecret(payload: string): string {
 export function companyDetails() {
   return corporateFooterDetails({
     company_name: getSetting('company_name'),
-    company_address: getSetting('company_address'),
     company_phone: getSetting('company_phone'),
     company_email: getSetting('company_email'),
     company_info_email: getSetting('company_info_email'),

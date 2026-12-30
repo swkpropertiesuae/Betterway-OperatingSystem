@@ -1,6 +1,6 @@
 # Betterway OS v5 Mobile Apps (Dual Native Android + iOS Safari PWA)
 
-Betterway Mortgages distributes two dedicated native Android apps built on **Expo SDK 58 + React Native 0.88.1** alongside a zero-store **iPhone / iPad Safari PWA**. Both native Android apps lock strictly to `https://os.betterwaymortgages.ae` (`src/lib/server-trust.ts`), apply the Sovereign DIFC light palette (`#F1EFE9` / `#FFFFFF` / `#070E1A` / `#0E6954` / `#D7B158`), and require `minSdkVersion 26` / `targetSdkVersion 36`.
+Betterway Mortgages distributes two dedicated native Android apps built on **Expo SDK 58 + React Native 0.88.1** alongside a zero-store **iPhone / iPad Safari PWA**. Both native Android apps lock strictly to `https://os.betterwaymortgages.ae` (`src/lib/server-trust.ts`), apply the Sovereign light palette (`#F1EFE9` / `#FFFFFF` / `#070E1A` / `#0E6954` / `#D7B158`), and require `minSdkVersion 26` / `targetSdkVersion 36`.
 
 | Platform / App | Package ID & Version | Workflow & Portal | Core Purpose |
 |---|---|---|---|

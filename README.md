@@ -77,7 +77,7 @@ Capability matrices live in `src/shared/bw-staff-access.ts` and `src/server/engi
 | [docs/POSTGRES.md](docs/POSTGRES.md) | Dual SQLite/PostgreSQL architecture, `PgConn` worker bridge, TLS & schema `betterway` |
 | [docs/MOBILE-APP.md](docs/MOBILE-APP.md) | Dual native Android apps (`mobile-native/` & `mobile-inside/`), Kotlin `BwLiveService`, iPhone PWA |
 | [docs/WEBSITE_INTEGRATION.md](docs/WEBSITE_INTEGRATION.md) | Signed intake webhooks, visitor IP relay verification, client & partner portals |
-| [docs/BETTERWAY_OS_LOCKED_BASELINE_RECORD.md](docs/BETTERWAY_OS_LOCKED_BASELINE_RECORD.md) | Sovereign DIFC brand tokens, corporate credentials, locked CBUAE 2026 formulas |
+| [docs/BETTERWAY_OS_LOCKED_BASELINE_RECORD.md](docs/BETTERWAY_OS_LOCKED_BASELINE_RECORD.md) | Sovereign brand tokens, corporate credentials, locked CBUAE 2026 formulas |
 | [docs/HISTORY.md](docs/HISTORY.md) | Release changelog |
 | [deploy/livekit/README.md](deploy/livekit/README.md) | LiveKit Cloud & self-hosted SFU + TURN (`calls.betterwaymortgages.ae`) |
 | [tools/hikvision-relay/README.md](tools/hikvision-relay/README.md) | Reception biometric door terminal relay |

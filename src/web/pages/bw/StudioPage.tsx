@@ -15,11 +15,10 @@ import {
   X,
 } from 'lucide-react';
 import {
-  DEFAULT_LETTERHEAD_PRESETS,
   DOCUMENT_STUDIO_CATEGORIES,
   DOCUMENT_STUDIO_TEMPLATES,
-  type LetterheadAddressPreset,
 } from '@shared/mortgage/document-studio-templates';
+import { BW_COMPANY_ADDRESS, BW_COMPANY_PHONE } from '@shared/corporate-footer';
 import { apiGet, apiPost, apiPut, downloadAuthPostFile } from '../../lib/api';
 import { useMeta } from '../../lib/meta';
 import { useToast } from '../../lib/toast';
@@ -168,11 +167,9 @@ export function StudioPage() {
   const [busy, setBusy] = useState(false);
   const [copiedPlain, setCopiedPlain] = useState(false);
 
-  // Persisted Letterhead Presets (4) & Visual Styles (3)
-  const [letterheadPreset, setLetterheadPreset] = useState<LetterheadPreset>('executive-difc');
+  // Persisted letterhead preset & visual style
+  const [letterheadPreset, setLetterheadPreset] = useState<LetterheadPreset>('executive');
   const [visualStyle, setVisualStyle] = useState<LetterheadVisualStyle>('emerald-gold');
-  const [officePresets, setOfficePresets] = useState<LetterheadAddressPreset[]>(DEFAULT_LETTERHEAD_PRESETS);
-  const [activeOfficePresetId, setActiveOfficePresetId] = useState<string>(DEFAULT_LETTERHEAD_PRESETS[0].id);
   const [showLetterheadDrawer, setShowLetterheadDrawer] = useState(false);
   const [savingLetterhead, setSavingLetterhead] = useState(false);
 
@@ -219,7 +216,6 @@ export function StudioPage() {
       letterheadConfig?: {
         defaultPreset?: LetterheadPreset;
         visualStyle?: LetterheadVisualStyle;
-        presets?: LetterheadAddressPreset[];
       };
     }>('/api/studio')
       .then((res) => {
@@ -231,9 +227,6 @@ export function StudioPage() {
         if (res?.letterheadConfig) {
           if (res.letterheadConfig.defaultPreset) setLetterheadPreset(res.letterheadConfig.defaultPreset);
           if (res.letterheadConfig.visualStyle) setVisualStyle(res.letterheadConfig.visualStyle);
-          if (Array.isArray(res.letterheadConfig.presets) && res.letterheadConfig.presets.length === 4) {
-            setOfficePresets(res.letterheadConfig.presets);
-          }
         }
         const match = routeTemplateId
           ? list.find((t) => t.id === routeTemplateId || t.code === routeTemplateId)
@@ -290,9 +283,8 @@ export function StudioPage() {
       await apiPut('/api/office/letterhead', {
         defaultPreset: letterheadPreset,
         visualStyle,
-        presets: officePresets,
       });
-      toast.success('4 letterhead presets & visual style saved');
+      toast.success('Letterhead preset & visual style saved');
     } catch (err) {
       toast.error(err);
     } finally {
@@ -328,7 +320,6 @@ export function StudioPage() {
   }
 
   function buildStudioPayload(tpl: StudioTemplate, content: string): StudioDocumentPayload {
-    const activeOffice = officePresets.find((p) => p.id === activeOfficePresetId) || officePresets[0];
     const refVal =
       fields.Case_Ref_ID ||
       fields.Ref_ID ||
@@ -349,7 +340,7 @@ export function StudioPage() {
       clientName: clientVal,
       advisorName: fields.Advisor_Name || advisorName,
       advisorEmail: fields.Advisor_Email || advisorEmail,
-      executiveSummary: `${tpl.code} · ${tpl.stageTag || tpl.category} · Office: ${activeOffice?.label || 'Oud Metha HQ'} (${activeOffice?.phone || '+971 55 155 4680'})`,
+      executiveSummary: `${tpl.code} · ${tpl.stageTag || tpl.category}`,
       sections: [
         ...(filledKv.length > 0
           ? [{ id: 'meta', title: 'Document Parameters', type: 'kv' as const, kv: filledKv }]
@@ -361,7 +352,7 @@ export function StudioPage() {
           text: content,
         },
       ],
-      footerNote: `${activeOffice?.address || ''} · ${activeOffice?.phone || ''}`.trim(),
+      footerNote: `${BW_COMPANY_ADDRESS} · ${BW_COMPANY_PHONE}`,
     };
   }
 
@@ -548,55 +539,6 @@ export function StudioPage() {
                     <span className="w-3 h-3 rounded-full border border-black/15 shrink-0" style={{ backgroundColor: st.swatch }} />
                     <span className="truncate">{st.label}</span>
                   </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="font-bold text-[#0E6954] uppercase tracking-wider text-[10.5px]">
-                4 Office Branch Address Presets (Editable)
-              </div>
-              <div className="space-y-2">
-                {officePresets.map((op, idx) => (
-                  <div
-                    key={op.id}
-                    onClick={() => setActiveOfficePresetId(op.id)}
-                    className={`p-2.5 rounded-xl border space-y-1.5 cursor-pointer ${
-                      activeOfficePresetId === op.id
-                        ? 'border-[#0E6954] bg-[#0E6954]/5'
-                        : 'border-[var(--bwos-border,rgba(7,14,26,0.12))] bg-[var(--bwos-surface-2,#F6F4EF)]'
-                    }`}
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                      <input
-                        value={op.label}
-                        onChange={(e) => {
-                          const next = [...officePresets];
-                          next[idx] = { ...op, label: e.target.value };
-                          setOfficePresets(next);
-                        }}
-                        className="h-8 px-2 rounded-lg font-semibold bg-[var(--bwos-surface,#FFFFFF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]"
-                      />
-                      <input
-                        value={op.phone}
-                        onChange={(e) => {
-                          const next = [...officePresets];
-                          next[idx] = { ...op, phone: e.target.value };
-                          setOfficePresets(next);
-                        }}
-                        className="h-8 px-2 rounded-lg font-mono bg-[var(--bwos-surface,#FFFFFF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]"
-                      />
-                    </div>
-                    <input
-                      value={op.address}
-                      onChange={(e) => {
-                        const next = [...officePresets];
-                        next[idx] = { ...op, address: e.target.value };
-                        setOfficePresets(next);
-                      }}
-                      className="w-full h-8 px-2 rounded-lg bg-[var(--bwos-surface,#FFFFFF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]"
-                    />
-                  </div>
                 ))}
               </div>
             </div>

@@ -266,7 +266,7 @@ export function syncBwStaffRoster(): void {
 
     const branchId = ensureByKey('branches', 'code', 'DXB', {
       code: 'DXB',
-      name: 'Dubai Head Office (Umm Hurair 2)',
+      name: 'Dubai Head Office',
       address: BW_COMPANY_ADDRESS,
       city: 'Dubai',
       country: 'United Arab Emirates',
@@ -278,6 +278,11 @@ export function syncBwStaffRoster(): void {
       is_head_office: true,
       active: true,
     })
+
+    // The address is hardcoded: older saved values (building, office number, district) are brought in line on every start.
+    q.run(`UPDATE legal_entities SET address = ? WHERE id = ?`, BW_COMPANY_ADDRESS, entityId)
+    q.run(`UPDATE branches SET name = 'Dubai Head Office', address = ? WHERE id = ?`, BW_COMPANY_ADDRESS, branchId)
+    q.run(`UPDATE settings SET value = ? WHERE key IN ('company_address', 'office_gps_name')`, JSON.stringify(BW_COMPANY_ADDRESS))
 
     const deptIds: Record<string, number> = {}
     for (const d of DEPARTMENTS) {
@@ -620,7 +625,9 @@ export async function seedReference(): Promise<void> {
       }
     }
 
-    // 60 Official UAE Freehold Communities
+    // 60 Official UAE Freehold Communities (one was renamed in December 2026: carry its row over, so it is not added twice)
+    const szr = UAE_COMMUNITIES.find(c => c.slug === 'sheikh-zayed-road')!
+    q.run(`UPDATE communities SET code = ?, name = ?, name_ar = ?, master_developers = ? WHERE code LIKE '%-and-sheikh-zayed-road'`, szr.slug, szr.name, szr.nameAr, szr.devs)
     for (const com of UAE_COMMUNITIES) {
       ensureByKey('communities', 'code', com.slug, {
         code: com.slug,

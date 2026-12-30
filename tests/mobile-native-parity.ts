@@ -144,7 +144,7 @@ assert.match(apiSrc, /httpErrorText/)
 assert.ok(fs.existsSync(path.join(MOBILE_DIR, 'src/lib/update.ts')), 'mobile-native/src/lib/update.ts must exist')
 assert.match(readText(path.join(MOBILE_DIR, 'src/lib/update.ts')), /\/mobile\/update-status/)
 
-// 5. Sovereign DIFC locked light corporate theme
+// 5. Sovereign locked light corporate theme
 const themeIndexPath = path.join(MOBILE_DIR, 'src/theme/index.ts')
 assert.ok(fs.existsSync(themeIndexPath), 'mobile-native/src/theme/index.ts must exist')
 const themeSrc = readText(themeIndexPath)

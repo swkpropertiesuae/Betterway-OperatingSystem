@@ -1,6 +1,6 @@
 /* =====================================================================================
-   Betterway OS — Sovereign DIFC Institutional Component & Shell System
-   Betterway OS — Locked Sovereign DIFC Architecture & Palette:
+   Betterway OS — Sovereign Institutional Component & Shell System
+   Betterway OS — Locked Sovereign Architecture & Palette:
    - Glossy Midnight Banking Navy & Sovereign Emerald Chrome Hero, Cards, Pill Buttons, KPI Tiles
    - Floating Workspace Navigator Trigger & Popup, Pill Workflow Stepper
    - Semantic Shining Green (Ongoing/Active), Shining Red (Cancelled/Lost/Overdue), Amber (Follow-Up)
@@ -322,7 +322,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ------- Corporate Shell Overrides (Betterway Sovereign DIFC Palette) ------- */
+/* ------- Corporate Shell Overrides (Betterway Sovereign Palette) ------- */
 @layer components {
   /* Workspace Navigator Trigger & Popup (layered so Tailwind responsive utilities win) */
   .bw-nav-popup-trigger {

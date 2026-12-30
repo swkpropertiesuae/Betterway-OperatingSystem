@@ -1,6 +1,6 @@
 # Betterway OS — Native Android App (`mobile-native/`)
 
-Canonical native Android companion app for **Betterway Mortgage Broker L.L.C** built with **React Native 0.88.1 + Expo SDK 58 + Expo Router**, locked to the **Sovereign DIFC** light corporate design system (`#F1EFE9` Alabaster canvas, `#FFFFFF` cards, `#070E1A` Midnight Navy, `#0E6954` Sovereign Emerald, `#D7B158` Champagne Gold).
+Canonical native Android companion app for **Betterway Mortgage Broker L.L.C** built with **React Native 0.88.1 + Expo SDK 58 + Expo Router**, locked to the **Sovereign** light corporate design system (`#F1EFE9` Alabaster canvas, `#FFFFFF` cards, `#070E1A` Midnight Navy, `#0E6954` Sovereign Emerald, `#D7B158` Champagne Gold).
 
 - **Android Package:** `com.betterwaymortgages.os` (in-place upgrade over legacy v4.0.0 build 48)
 - **Version:** `4.2.0` (`versionCode: 50`, `minSdkVersion: 26`, `targetSdkVersion: 36`)
