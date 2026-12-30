@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FileDown, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { KYC_CHECK_TYPES } from '@shared/entities/compliance';
 import { apiGet, apiPost, downloadAuthFile } from '../../lib/api';
 import { useToast } from '../../lib/toast';
 import { ActionButton, PageHeader, SectionCard, StatTile, StatusBadge } from '../../ui/kit';
@@ -11,7 +12,8 @@ export function CompliancePage() {
   const [kycRows, setKycRows] = useState<Array<Record<string, unknown>>>([]);
   const [amlRows, setAmlRows] = useState<Array<Record<string, unknown>>>([]);
   const [clientName, setClientName] = useState('');
-  const [riskLevel, setRiskLevel] = useState('LOW');
+  const [riskLevel, setRiskLevel] = useState('');
+  const [checkType, setCheckType] = useState(KYC_CHECK_TYPES[0]);
 
   async function load() {
     const [d, k, a] = await Promise.all([
@@ -32,8 +34,9 @@ export function CompliancePage() {
     e.preventDefault();
     if (!clientName.trim()) return;
     try {
-      await apiPost('/api/compliance/kyc', { client_name: clientName.trim(), risk_rating: riskLevel, status: 'Pending' });
+      await apiPost('/api/compliance/kyc', { client_name: clientName.trim(), risk_rating: riskLevel, check_type: checkType });
       setClientName('');
+      setRiskLevel('');
       toast.success('KYC verification recorded');
       load();
     } catch (err) {
@@ -53,12 +56,18 @@ export function CompliancePage() {
       </div>
 
       <SectionCard title="New Borrower KYC Screening">
-        <form onSubmit={submitKyc} className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <form onSubmit={submitKyc} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <input required value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder="Borrower Full Legal Name" className="h-10 px-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]" />
-          <select value={riskLevel} onChange={(e) => setRiskLevel(e.target.value)} className="h-10 px-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]">
-            <option value="LOW">Low Risk (UAE Salaried)</option>
-            <option value="MEDIUM">Medium Risk (Self-Employed / Offshore)</option>
-            <option value="HIGH">High Risk (EDD Required)</option>
+          <select aria-label="Check" value={checkType} onChange={(e) => setCheckType(e.target.value)} className="h-10 px-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]">
+            {KYC_CHECK_TYPES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+          <select required aria-label="Risk rating" value={riskLevel} onChange={(e) => setRiskLevel(e.target.value)} className="h-10 px-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] border border-[var(--bwos-border,rgba(7,14,26,0.14))]">
+            <option value="" disabled>Choose risk rating</option>
+            <option value="Low">Low Risk (UAE Salaried)</option>
+            <option value="Medium">Medium Risk (Self-Employed / Offshore)</option>
+            <option value="High">High Risk (EDD Required)</option>
           </select>
           <ActionButton type="submit" variant="primary">
             Run & Log KYC Screening
@@ -72,10 +81,10 @@ export function CompliancePage() {
             {kycRows.map((k, i) => (
               <div key={String(k.id || i)} className="p-3 rounded-xl bg-[var(--bwos-surface-2,#F6F4EF)] flex justify-between items-center">
                 <div>
-                  <div className="font-bold">{String(k.client_name || k.party_name || 'Applicant')}</div>
-                  <div className="text-[11px] opacity-75">Risk: {String(k.risk_rating || 'LOW')}</div>
+                  <div className="font-bold">{String(k.client_name || 'Client record removed')}</div>
+                  <div className="text-[11px] opacity-75">{String(k.check_type)} · Risk: {String(k.risk_rating || 'Not rated')}</div>
                 </div>
-                <StatusBadge status={k.status || 'Pending'} />
+                <StatusBadge status={k.result} />
               </div>
             ))}
           </div>

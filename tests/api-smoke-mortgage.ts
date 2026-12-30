@@ -947,6 +947,34 @@ try {
     assert.equal(syncDirRes.statusCode, 200)
     assert.equal(JSON.parse(syncDirRes.body).setupRequired, true)
 
+    // KYC: counts, registry and the "New Borrower KYC Screening" form on /compliance
+    const kycPost = (payload: Record<string, unknown>) =>
+      app.inject({ method: 'POST', url: '/api/compliance/kyc', headers: ownerHeaders, payload })
+    const kycGet = async (path: string) => {
+      const res = await app.inject({ method: 'GET', url: `/api/compliance/${path}`, headers: ownerHeaders })
+      assert.equal(res.statusCode, 200, `/api/compliance/${path} failed: ${res.body}`)
+      return JSON.parse(res.body)
+    }
+    const kycBefore = (await kycGet('dashboard')).metrics
+    const kycForm = { client_name: 'Kyc Smoke Borrower', risk_rating: 'High', check_type: 'PEP screening' }
+    const kycFirst = await kycPost(kycForm)
+    assert.equal(kycFirst.statusCode, 201, `KYC form failed: ${kycFirst.body}`)
+    const kycAgain = await kycPost({ ...kycForm, client_name: ' kyc smoke BORROWER ', check_type: 'Adverse media screening', result: 'Fail' })
+    assert.equal(kycAgain.statusCode, 201, `Second KYC check failed: ${kycAgain.body}`)
+    assert.equal(JSON.parse(kycAgain.body).check.party_id, JSON.parse(kycFirst.body).check.party_id, 'Same name must reuse the client, not copy it')
+    const kycAfter = (await kycGet('dashboard')).metrics
+    assert.equal(kycAfter.kycPending, kycBefore.kycPending + 1, 'Pending KYC count must rise')
+    assert.equal(kycAfter.kycFlagged, kycBefore.kycFlagged + 1, 'A failed check must count as flagged')
+    const kycRow = (await kycGet('kyc')).checks[0]
+    assert.deepEqual(
+      [kycRow.client_name, kycRow.risk_rating, kycRow.result],
+      ['Kyc Smoke Borrower', 'High', 'Fail'],
+      'Registry must show the client, the real risk rating and the result',
+    )
+    q.run(`INSERT INTO parties(name, version, created_at, updated_at) VALUES ('KYC Smoke Borrower', 1, ?, ?)`, portalNow, portalNow)
+    assert.equal((await kycPost(kycForm)).statusCode, 400, 'Two clients with one name must be refused, not guessed')
+    assert.equal((await kycPost({ ...kycForm, client_name: '  ' })).statusCode, 400, 'A KYC check needs a client')
+
     await app.close()
   })
 

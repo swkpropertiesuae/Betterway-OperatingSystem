@@ -40,6 +40,8 @@ const STATUS_MAP: Record<string, { label: string; tone: StatusTone }> = {
   SENT: { label: 'Sent', tone: 'navy' },
   OPEN: { label: 'Open', tone: 'navy' },
   CLOSED: { label: 'Closed', tone: 'slate' },
+  PASS: { label: 'Pass', tone: 'emerald' },
+  FAIL: { label: 'Fail', tone: 'crimson' },
   RESIDENT: { label: 'UAE Resident', tone: 'emerald' },
   NON_RESIDENT: { label: 'Non-Resident', tone: 'gold' },
   CONVENTIONAL: { label: 'Conventional', tone: 'navy' },
